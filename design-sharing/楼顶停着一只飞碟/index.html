@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>楼顶停着一只飞碟｜团队周会投屏</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "PingFang SC", sans-serif;
+        background: #0b171b;
+        color: #fffaeb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .canvas {
+        aspect-ratio: 16/9;
+        width: 100%;
+        position: relative;
+        container-type: inline-size;
+        overflow: hidden;
+        color: #172d32;
+        isolation: isolate;
+      }
+      @media print {
+        .page,
+        .page[hidden] {
+          display: block !important;
+          break-after: page;
+        }
+        .canvas {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+
+    <style id="projection-style">
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .page {
+        width: min(100vw, calc(100vh * 1.7777777778));
+        width: min(100vw, calc(100dvh * 1.7777777778));
+        margin: 0;
+      }
+      .screen-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media print {
+        html,
+        body,
+        .stage {
+          width: auto;
+          height: auto;
+          overflow: visible;
+        }
+        .stage {
+          display: block;
+        }
+        .page,
+        .page[hidden] {
+          width: 100%;
+          margin: 0;
+        }
+      }
+    </style>
+    <style id="visual-priority">
+      :root {
+        font-family:
+          "PingFang SC",
+          "PingFangSC-Regular",
+          -apple-system,
+          sans-serif;
+      }
+      .visual {
+        background: #f7f4eb;
+        color: #172d32;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 1.05cqw;
+        padding: 1.8cqw 3.1cqw 1.3cqw;
+      }
+      .visual header {
+        display: grid;
+        grid-template-columns: 3.5cqw minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        column-gap: 1.05cqw;
+        align-items: baseline;
+      }
+      .visual header .folio {
+        font-size: 1.55cqw;
+        font-weight: 600;
+        color: #973e29;
+        letter-spacing: 0.05em;
+        align-self: center;
+      }
+      .visual h1 {
+        font-size: 3.45cqw;
+        line-height: 1.17;
+        margin: 0;
+        font-weight: 650;
+        letter-spacing: -0.022em;
+      }
+      .visual header p {
+        margin: 0.35cqw 0 0;
+        grid-column: 2;
+        color: #4d6568;
+        font-size: 1.62cqw;
+        line-height: 1.4;
+      }
+      .slide-body {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        gap: 1.4cqw;
+      }
+      .slide-body.split {
+        grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
+      }
+      .slide-body.pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slide-body.glass {
+        grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+      }
+      .media {
+        margin: 0;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 0.42cqw;
+      }
+      .picture {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        background: #e8e9df;
+      }
+      .picture img,
+      .picture video {
+        display: block;
+        min-height: 0;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .picture video {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: #fff;
+      }
+      .street img,
+      .coverpc img {
+        object-fit: cover;
+        object-position: center 36%;
+      }
+      figcaption {
+        font-size: 1.58cqw;
+        color: #334d50;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .visual footer {
+        min-height: 1.2cqw;
+        color: #4d6568;
+        border-top: 1px solid #cedbd5;
+        padding-top: 0.38cqw;
+        font-size: 1.08cqw;
+        line-height: 1.28;
+      }
+      .visual footer b {
+        font-weight: 650;
+        color: #913820;
+      }
+      .callouts {
+        display: grid;
+        align-content: center;
+        gap: 1.7cqw;
+        min-width: 0;
+        padding-inline: 1.1cqw;
+      }
+      .callouts div + div {
+        border-top: 1px solid #b8cbc4;
+        padding-top: 1.5cqw;
+      }
+      .callouts span {
+        display: block;
+        color: #4d6568;
+        font-size: 1.55cqw;
+        font-weight: 600;
+        margin-bottom: 0.43cqw;
+      }
+      .callouts b {
+        display: block;
+        font-size: 2.52cqw;
+        line-height: 1.22;
+        font-weight: 650;
+        letter-spacing: -0.025em;
+      }
+      .v5 {
+        background: #132b32;
+        color: #fffaeb;
+      }
+      .v5 header .folio,
+      .v5 figcaption,
+      .v5 footer,
+      .v5 .callouts span {
+        color: #bcd2ca;
+      }
+      .v5 footer,
+      .v5 .callouts div + div {
+        border-color: #45636a;
+      }
+      .v5 .slide-body.split {
+        grid-template-columns: minmax(0, 2.47fr) minmax(0, 1fr);
+      }
+      .v5 .clip .picture {
+        background: #fff;
+      }
+      .palette {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 0.65cqw;
+        min-height: 0;
+      }
+      .palette .callouts {
+        gap: 0.7cqw;
+        padding-left: 0;
+      }
+      .palette .callouts div + div {
+        padding-top: 0.6cqw;
+      }
+      .poster {
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+        background: #132b32;
+        color: #fffaeb;
+        padding: 0;
+        gap: 0;
+      }
+      .poster .intro {
+        padding: 2.9cqw;
+        align-self: center;
+      }
+      .poster .intro .folio {
+        display: block;
+        color: #bcd2ca;
+        font-size: 1.65cqw;
+        letter-spacing: 0.06em;
+        margin-bottom: 1.5cqw;
+      }
+      .poster h1 {
+        font-size: 5.9cqw;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+      .poster .intro p {
+        margin: 1.5cqw 0 0;
+        color: #bcd2ca;
+        font-size: 2.05cqw;
+        line-height: 1.46;
+      }
+      .poster .coverpc {
+        position: relative;
+        display: block;
+        height: 100%;
+        overflow: hidden;
+      }
+      .poster .coverpc .picture {
+        height: 100%;
+      }
+      .poster figcaption {
+        position: absolute;
+        bottom: 1.5cqw;
+        left: 1.5cqw;
+        right: 1.5cqw;
+        width: fit-content;
+        background: #132b32;
+        color: #fffaeb;
+        padding: 0.38cqw 0.62cqw;
+        font-size: 1.08cqw;
+      }
+      .v9.poster h1 {
+        font-size: 4.7cqw;
+      }
+    </style>
+    <style>
+      .reference {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 0.6cqw;
+        padding: 2.4cqw;
+        width: 100%;
+        height: 100%;
+        color: #23484d;
+        background: #e5ece8;
+        text-decoration: none;
+      }
+      .reference span {
+        font-size: 1.25cqw;
+        line-height: 1.4;
+      }
+      .reference strong {
+        font-size: 3cqw;
+        line-height: 1.22;
+        font-weight: 600;
+      }
+      .reference u {
+        margin-top: 0.65cqw;
+        font-size: 1.45cqw;
+        text-underline-offset: 0.24em;
+      }
+      .poster .reference {
+        background: #24434b;
+        color: #f5f1e4;
+        padding: 4cqw;
+      }
+      .reference:focus-visible {
+        outline: 3px solid #a04b26;
+        outline-offset: -4px;
+      }
+      .poster figcaption {
+        pointer-events: none;
+      }
+      .visual footer a {
+        color: inherit;
+        text-underline-offset: 0.18em;
+      }
+    </style>
+  </head>
+  <body>
+    <span class="screen-status" aria-live="polite" id="slide-state"></span>
+    <main class="stage" aria-label="周会投屏。方向键翻页，F 切换全屏。">
+      <section class="page" id="slide-1" aria-label="第 1 页：楼顶停着一只飞碟">
+        <div class="canvas visual v1 poster">
+          <div class="intro">
+            <span class="folio">团队周会分享</span>
+            <h1>楼顶停着<br />一只飞碟</h1>
+            <p>从上海街头抬头看</p>
+          </div>
+          <figure class="media coverpc">
+            <div class="picture">
+              <a
+                class="reference"
+                href="https://stoney.tuchong.com/4602595/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>基诺 Genovision</span
+                ><strong>上海新世界丽笙大酒店</strong
+                ><u>查看摄影《飞碟楼》 ↗</u></a
+              >
+            </div>
+            <figcaption>
+              上海新世界丽笙大酒店 · 摄影：基诺 Genovision
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="page"
+        id="slide-2"
+        aria-label="第 2 页：这些楼怎么都有一圈窗？"
+      >
+        <div class="canvas visual v2">
+          <header>
+            <span class="folio">02</span>
+            <h1>这些楼怎么都有一圈窗？</h1>
+            <p>楼顶的一圈窗，让我想起小时候去过的旋转餐厅。</p>
+          </header>
+          <div class="slide-body pair">
+            <figure class="media street">
+              <div class="picture">
+                <img
+                  src="assets/ocean-shipping-building.jpg"
+                  alt="上海海神诺富特大酒店楼顶"
+                />
+              </div>
+              <figcaption>上海海神诺富特大酒店</figcaption>
+            </figure>
+            <figure class="media street">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://ep.shxwcb.com/2025/02/21/20250221-03-1_20250220232324.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span>新闻晨报</span><strong>上海广播大厦</strong
+                  ><u>查看原报道配图 ↗</u></a
+                >
+              </div>
+              <figcaption>上海广播大厦</figcaption>
+            </figure>
+          </div>
+          <footer>
+            <a href="./sources.html#p2" target="_blank" rel="noopener"
+              >左图摄影：DmitryKvasov（CC0
+              1.0，局部）。右图见《新闻晨报》原文。</a
+            >
+          </footer>
+        </div>
+      </section>
+
+      <section id="slide-3" aria-label="第 3 页：飞碟屋顶从哪来？" class="page">
+        <div class="canvas visual v3">
+          <header>
+            <span class="folio">03</span>
+            <h1>飞碟屋顶从哪来？</h1>
+          </header>
+          <div class="slide-body split">
+            <figure class="media contain">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://www.laconservancy.org/learn/historic-places/theme-building-lax/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span
+                    >Los Angeles Conservancy · Architectural Resources
+                    Group</span
+                  ><strong>Theme Building, LAX</strong><u>查看建筑图集 ↗</u></a
+                >
+              </div>
+              <figcaption>洛杉矶国际机场主题建筑 · 1961 年</figcaption>
+            </figure>
+            <div class="callouts">
+              <div><span>太空时代</span><b>像飞行器的圆盘</b></div>
+              <div><span>国内建筑</span><b>用醒目的顶部做地标</b></div>
+            </div>
+          </div>
+          <footer>
+            <a href="./sources.html#p3" target="_blank" rel="noopener"
+              >造型对照，不是仿建证据。资料：洛杉矶市规划局、陈智军访谈、《人民日报海外版》。</a
+            >
+          </footer>
+        </div>
+      </section>
+      <section
+        class="page"
+        id="slide-4"
+        aria-label="第 4 页：餐厅和塔楼之间，留出了一座花园"
+      >
+        <div class="canvas visual v4">
+          <header>
+            <span class="folio">04</span>
+            <h1>餐厅和塔楼之间，留出了一座花园</h1>
+          </header>
+          <div class="slide-body split">
+            <figure class="media contain">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://www.siadr.com/projectdetails/5d9f33d4e4d1cc0239a8f817/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span>上海建筑设计研究院</span><strong>新锦江大酒店</strong
+                  ><u>查看项目图集 ↗</u></a
+                >
+              </div>
+              <figcaption>上海新锦江大酒店 · 1990 年竣工</figcaption>
+            </figure>
+            <div class="callouts">
+              <div><span>上面</span><b>双层旋转餐厅</b></div>
+              <div><span>下面</span><b>空中花园</b></div>
+            </div>
+          </div>
+          <footer>
+            <a href="./sources.html#p4" target="_blank" rel="noopener"
+              >图源：上海建筑设计研究院《新锦江大酒店》。</a
+            >
+          </footer>
+        </div>
+      </section>
+
+      <section class="page" id="slide-5" aria-label="第 5 页：会转的是环形地台">
+        <div class="canvas visual v5">
+          <header>
+            <span class="folio">05</span>
+            <h1>会转的是环形地台</h1>
+          </header>
+          <div class="slide-body split">
+            <figure class="media clip">
+              <div class="picture">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="旋转餐厅地台运行演示，16 秒"
+                  poster="assets/revolving-platform-poster.png"
+                  src="assets/revolving-platform.mp4"
+                >
+                  浏览器不支持此视频播放。
+                </video>
+              </div>
+              <figcaption>旋转餐厅地台演示 · 16 秒</figcaption>
+            </figure>
+            <div class="callouts">
+              <div><span>在动</span><b>桌椅随地台旋转</b></div>
+              <div><span>不动</span><b>窗墙和屋顶</b></div>
+            </div>
+          </div>
+          <footer>
+            <a href="./sources.html#p5" target="_blank" rel="noopener"
+              >通用原理示意。为展示滚轮，省略局部台面；演示转速已加快。</a
+            >
+          </footer>
+        </div>
+      </section>
+
+      <section
+        class="page"
+        id="slide-6"
+        aria-label="第 6 页：圆顶里可以是餐厅，也可以是机房"
+      >
+        <div class="canvas visual v6">
+          <header>
+            <span class="folio">06</span>
+            <h1>圆顶里可以是餐厅，也可以是机房</h1>
+          </header>
+          <div class="slide-body pair">
+            <figure class="media contain">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://www.hebkcsj.com/shows/41/2023.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span>河北省工程勘察设计咨询协会</span
+                  ><strong>正定瑞天大厦</strong><u>查看项目配图 ↗</u></a
+                >
+              </div>
+              <figcaption>正定瑞天大厦 · 设计为旋转餐厅</figcaption>
+            </figure>
+            <figure class="media contain">
+              <div class="picture">
+                <img
+                  src="assets/rooftop-equipment.png"
+                  alt="屋顶圆盘可容纳设备的示意图"
+                />
+              </div>
+              <figcaption>屋顶设备空间示意 · AI 生成</figcaption>
+            </figure>
+          </div>
+          <footer>
+            <b>再往楼身看：小瓷砖和蓝玻璃。</b
+            ><a href="./sources.html#p6" target="_blank" rel="noopener"
+              >图源：河北省工程勘察设计咨询协会及原稿。</a
+            >
+          </footer>
+        </div>
+      </section>
+
+      <section
+        id="slide-7"
+        aria-label="第 7 页：小瓷砖为什么能铺满外墙？"
+        class="page"
+      >
+        <div class="canvas visual v7">
+          <header>
+            <span class="folio">07</span>
+            <h1>小瓷砖为什么能铺满外墙？</h1>
+          </header>
+          <div class="slide-body split">
+            <figure class="media contain">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://www.mosaik-netzwerk.de/Mosaic-square-uni-white-glossy-ceramic-white-look.html?language=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span>Mosaik-Netzwerk</span><strong>成联铺贴的面砖</strong
+                  ><u>查看面砖产品图 ↗</u></a
+                >
+              </div>
+              <figcaption>面砖产品示例</figcaption>
+            </figure>
+            <div class="callouts">
+              <div><span>供货</span><b>工厂能成批生产</b></div>
+              <div><span>施工</span><b>小砖成联，整片贴</b></div>
+            </div>
+          </div>
+          <footer>
+            <a href="./sources.html#p7" target="_blank" rel="noopener"
+              >资料：国家标准委、外墙饰面砖施工规程。</a
+            >
+          </footer>
+        </div>
+      </section>
+      <section
+        id="slide-8"
+        aria-label="第 8 页：有些楼的玻璃为什么偏蓝？"
+        class="page"
+      >
+        <div class="canvas visual v8">
+          <header>
+            <span class="folio">08</span>
+            <h1>有些楼的玻璃为什么偏蓝？</h1>
+          </header>
+          <div class="slide-body glass">
+            <figure class="media street">
+              <div class="picture">
+                <a
+                  class="reference"
+                  href="https://www.lifeweek.com.cn/h5/article/detail.do?artId=234684"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><span>铁合西街东 · 三联生活周刊</span
+                  ><strong>吉林建业大厦</strong><u>查看建筑摄影 ↗</u></a
+                >
+              </div>
+              <figcaption>吉林建业大厦 · 铁合西街东摄</figcaption>
+            </figure>
+            <div class="palette">
+              <figure class="media contain">
+                <div class="picture">
+                  <a
+                    class="reference"
+                    href="https://www.archdaily.com/catalog/es/products/25758/vidrios-azules-y-verdes-vitro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span>Vitro Arquitectónico</span
+                    ><strong>蓝绿玻璃色样</strong><u>查看厂商色样 ↗</u></a
+                  >
+                </div>
+                <figcaption>Vitro 厂商色样，不代表大厦用材</figcaption>
+              </figure>
+              <div class="callouts">
+                <div><span>颜色怎么来</span><b>本体着色或镀膜</b></div>
+                <div><span>使用性能</span><b>蓝色不等于隔热</b></div>
+              </div>
+            </div>
+          </div>
+          <footer>
+            <a href="./sources.html#p8" target="_blank" rel="noopener"
+              >资料：《淄博市志》、蓝色吸热浮法玻璃专利及厂商资料。</a
+            >
+          </footer>
+        </div>
+      </section>
+      <section
+        class="page"
+        id="slide-9"
+        aria-label="第 9 页：下次路过，不妨抬头看看"
+      >
+        <div class="canvas visual v9 poster">
+          <div class="intro">
+            <span class="folio">下次路过，不妨抬头看看</span>
+            <h1>楼顶那一圈窗<br />原本是给谁看的？</h1>
+            <p>在楼下看见，和真的坐到窗边，是两回事。</p>
+          </div>
+          <figure class="media coverpc">
+            <div class="picture">
+              <a
+                class="reference"
+                href="https://stoney.tuchong.com/4602595/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span>基诺 Genovision</span
+                ><strong>上海新世界丽笙大酒店</strong
+                ><u>查看摄影《飞碟楼》 ↗</u></a
+              >
+            </div>
+            <figcaption>
+              上海新世界丽笙大酒店 · 摄影：基诺 Genovision
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <script>
+      const pages = [...document.querySelectorAll(".page")],
+        statusLine = document.querySelector("#slide-state");
+      let index = 0;
+      function showSlide(n, updateHash = true) {
+        if (n < 0 || n >= pages.length) return;
+        pages.forEach((p, i) => {
+          p.hidden = i !== n;
+          if (i !== n) p.querySelector("video")?.pause();
+        });
+        index = n;
+        statusLine.textContent =
+          pages[n].getAttribute("aria-label") || "第 " + (n + 1) + " 页";
+        const nextHash = "#slide-" + (n + 1);
+        if (updateHash && location.hash !== nextHash) {
+          try {
+            history.replaceState(null, "", nextHash);
+          } catch {
+            location.hash = nextHash;
+          }
+        }
+      }
+      function fromHash() {
+        const m = /^#slide-(\d+)$/.exec(location.hash);
+        showSlide(
+          m && +m[1] >= 1 && +m[1] <= pages.length ? +m[1] - 1 : 0,
+          false,
+        );
+      }
+      async function fullScreen() {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.fullscreenEnabled)
+            await document.documentElement.requestFullscreen();
+        } catch {}
+      }
+      const video = document.querySelector("video");
+      video.addEventListener("ended", () => {
+        if (document.activeElement === video) video.blur();
+      });
+      window.addEventListener("hashchange", fromHash);
+      window.addEventListener("keydown", (e) => {
+        if (
+          e.defaultPrevented ||
+          e.altKey ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.isComposing
+        )
+          return;
+        const key = e.key;
+        if (key.toLowerCase() === "f") {
+          if (!e.repeat) {
+            e.preventDefault();
+            fullScreen();
+          }
+          return;
+        }
+        const nav = {
+          ArrowRight: index + 1,
+          PageDown: index + 1,
+          ArrowLeft: index - 1,
+          PageUp: index - 1,
+          Home: 0,
+          End: pages.length - 1,
+        };
+        if (Object.hasOwn(nav, key)) {
+          e.preventDefault();
+          showSlide(nav[key]);
+          return;
+        }
+        if (
+          key === " " &&
+          !e.target.closest("video,button,a,select,input,textarea")
+        ) {
+          e.preventDefault();
+          showSlide(index + (e.shiftKey ? -1 : 1));
+        }
+      });
+      fromHash();
+    </script>
+  </body>
+</html>
