@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>楼顶停着一只飞碟｜团队周会投屏</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "PingFang SC", sans-serif;
+        background: #0b171b;
+        color: #fffaeb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .canvas {
+        aspect-ratio: 16/9;
+        width: 100%;
+        position: relative;
+        container-type: inline-size;
+        overflow: hidden;
+        color: #172d32;
+        isolation: isolate;
+      }
+      @media print {
+        .page,
+        .page[hidden] {
+          display: block !important;
+          break-after: page;
+        }
+        .canvas {
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+
+    <style id="projection-style">
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .page {
+        width: min(100vw, calc(100vh * 1.7777777778));
+        width: min(100vw, calc(100dvh * 1.7777777778));
+        margin: 0;
+      }
+      .screen-status {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media print {
+        html,
+        body,
+        .stage {
+          width: auto;
+          height: auto;
+          overflow: visible;
+        }
+        .stage {
+          display: block;
+        }
+        .page,
+        .page[hidden] {
+          width: 100%;
+          margin: 0;
+        }
+      }
+    </style>
+    <style id="visual-priority">
+      :root {
+        font-family:
+          "PingFang SC",
+          "PingFangSC-Regular",
+          -apple-system,
+          sans-serif;
+      }
+      .visual {
+        background: #f7f4eb;
+        color: #172d32;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 1.05cqw;
+        padding: 1.8cqw 3.1cqw 1.3cqw;
+      }
+      .visual header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 1.05cqw;
+        align-items: baseline;
+      }
+      .visual header h1 {
+        grid-area: 1 / 1;
+      }
+      .visual header .folio {
+        grid-area: 1 / 2;
+        justify-self: end;
+        font-size: 1.35cqw;
+        font-variant-numeric: tabular-nums;
+        color: #52686a;
+      }
+      .visual h1 {
+        font-size: 3.45cqw;
+        line-height: 1.17;
+        margin: 0;
+        font-weight: 650;
+        letter-spacing: -0.022em;
+      }
+      .visual header p {
+        margin: 0.35cqw 0 0;
+        grid-column: 1 / -1;
+        color: #4d6568;
+        font-size: 1.62cqw;
+        line-height: 1.4;
+      }
+      .slide-body {
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        gap: 1.4cqw;
+      }
+      .slide-body.split {
+        grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
+      }
+      .slide-body.pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .slide-body.glass {
+        grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
+      }
+      .media {
+        margin: 0;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 0.42cqw;
+      }
+      .picture {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        background: #e8e9df;
+      }
+      .picture img,
+      .picture video {
+        display: block;
+        min-height: 0;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .picture video {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: #fff;
+      }
+      .street img,
+      .coverpc img {
+        object-fit: cover;
+        object-position: center 36%;
+      }
+      figcaption {
+        font-size: 1.58cqw;
+        color: #334d50;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      .callouts {
+        display: grid;
+        align-content: center;
+        gap: 1.7cqw;
+        min-width: 0;
+        padding-inline: 1.1cqw;
+      }
+      .callouts div + div {
+        border-top: 1px solid #b8cbc4;
+        padding-top: 1.5cqw;
+      }
+      .callouts span {
+        display: block;
+        color: #4d6568;
+        font-size: 1.55cqw;
+        font-weight: 600;
+        margin-bottom: 0.43cqw;
+      }
+      .callouts b {
+        display: block;
+        font-size: 2.52cqw;
+        line-height: 1.22;
+        font-weight: 650;
+        letter-spacing: -0.025em;
+      }
+      .v5 {
+        background: #132b32;
+        color: #fffaeb;
+      }
+      .v5 header .folio,
+      .v5 figcaption,
+      .v5 header p,
+      .v5 .callouts span {
+        color: #bcd2ca;
+      }
+      .v5 .callouts div + div {
+        border-color: #45636a;
+      }
+      .v5 .slide-body.split {
+        grid-template-columns: minmax(0, 2.47fr) minmax(0, 1fr);
+      }
+      .v5 .clip .picture {
+        background: #fff;
+      }
+      .palette {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 0.65cqw;
+        min-height: 0;
+      }
+      .palette .callouts {
+        gap: 0.7cqw;
+        padding-left: 0;
+      }
+      .palette .callouts div + div {
+        padding-top: 0.6cqw;
+      }
+      .poster {
+        grid-template-rows: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 0.76fr) minmax(0, 1fr);
+        background: #132b32;
+        color: #fffaeb;
+        padding: 0;
+        gap: 0;
+      }
+      .poster .intro {
+        padding: 2.9cqw;
+        align-self: center;
+      }
+      .poster .intro .folio {
+        display: block;
+        color: #bcd2ca;
+        font-size: 1.65cqw;
+        letter-spacing: 0.06em;
+        margin-bottom: 1.5cqw;
+      }
+      .poster h1 {
+        font-size: 5.9cqw;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+      .poster .intro p {
+        margin: 1.5cqw 0 0;
+        color: #bcd2ca;
+        font-size: 2.05cqw;
+        line-height: 1.46;
+      }
+      .poster .coverpc {
+        position: relative;
+        display: block;
+        height: 100%;
+        overflow: hidden;
+      }
+      .poster .coverpc .picture {
+        height: 100%;
+      }
+      .poster figcaption {
+        position: absolute;
+        bottom: 1.5cqw;
+        left: 1.5cqw;
+        right: 1.5cqw;
+        width: fit-content;
+        background: #132b32;
+        color: #fffaeb;
+        padding: 0.38cqw 0.62cqw;
+        font-size: 1.08cqw;
+      }
+      .v9.poster h1 {
+        font-size: 4.7cqw;
+      }
+    </style>
+    <style>
+      .reference {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 0.6cqw;
+        padding: 2.4cqw;
+        width: 100%;
+        height: 100%;
+        color: #23484d;
+        background: #e5ece8;
+        text-decoration: none;
+      }
+      .reference span {
+        font-size: 1.25cqw;
+        line-height: 1.4;
+      }
+      .reference strong {
+        font-size: 3cqw;
+        line-height: 1.22;
+        font-weight: 600;
+      }
+      .reference u {
+        margin-top: 0.65cqw;
+        font-size: 1.45cqw;
+        text-underline-offset: 0.24em;
+      }
+      .poster .reference {
+        background: #24434b;
+        color: #f5f1e4;
+        padding: 4cqw;
+      }
+      .reference:focus-visible {
+        outline: 3px solid #a04b26;
+        outline-offset: -4px;
+      }
+      .poster figcaption {
+        pointer-events: none;
+      }
+    </style>
+  <style>
+      .visual h1, .visual header .folio, .visual figcaption,
+      .visual .callouts span, .visual .callouts b {
+        font-weight: 400;
+      }
+      .v1.poster .intro p {
+        margin: 0 0 0.85cqw;
+      }
+      .v1 .cover-event {
+        position: absolute;
+        left: 2.9cqw;
+        bottom: 1.7cqw;
+        color: #bcd2ca;
+        font-size: 1.45cqw;
+        letter-spacing: 0.04em;
+      }
+      .v1.poster h1 {
+        font-size: 4.3cqw;
+        font-weight: 300;
+        white-space: nowrap;
+      }
+</style>
+      <style>
+      .visual.roof-spread {
+        grid-template-columns: minmax(0, 1.53fr) minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        column-gap: 4.2cqw;
+        row-gap: 1.7cqw;
+        padding: 3.2cqw 3.1cqw 2.4cqw;
+      }
+      .roof-spread > header {
+        grid-column: 2;
+        grid-row: 1;
+        display: block;
+        padding-top: 1.0cqw;
+      }
+      .roof-spread header .folio {
+        grid-area: auto;
+        position: absolute;
+        top: 1.8cqw;
+        right: 3.1cqw;
+      }
+      .roof-spread header h1 {
+        width: fit-content;
+        font-size: 3.3cqw;
+        line-height: 1.33;
+      }
+      .roof-spread figure { margin: 0; min-width: 0; }
+      .roof-closeup {
+        grid-column: 1;
+        grid-row: 1 / -1;
+        align-self: center;
+      }
+      /* Crop the original 818 × 1270 photograph to the rooftop area. */
+      .roof-crop {
+        position: relative;
+        aspect-ratio: 540 / 382;
+        overflow: hidden;
+      }
+      .roof-crop img {
+        position: absolute;
+        left: -25.37%;
+        top: -2.36%;
+        width: 151.4815%;
+        height: auto;
+      }
+      .roof-crop .garden-label {
+        position: absolute;
+        inset: 57% 1.6% auto 57%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        color: #172d32;
+        font-size: 1.5cqw;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+      .garden-label::before {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #f7f4eb;
+        box-shadow: 0 1px 0 #52686a;
+      }
+      .garden-label span {
+        padding: .15em .45em;
+        background: #f7f4eb;
+      }
+      .roof-studies {
+        grid-column: 2;
+        grid-row: 2;
+        align-self: center;
+        display: grid;
+        row-gap: 1cqw;
+      }
+      .roof-studies .tower-context { width: 43%; }
+      .roof-studies .window-view { width: 72%; justify-self: end; }
+      .roof-studies img { display: block; width: 100%; height: auto; }
+      .roof-studies .tower-context img { width: 88%; }
+      .roof-studies figcaption { white-space: nowrap; }
+
+      .roof-spread figcaption {
+        margin-top: 0.75cqw;
+        font-size: 1.4cqw;
+        line-height: 1.4;
+      }
+    </style>
+  <style id="magazine-spreads">
+/* Opening photograph, film spread and closing photograph share the dark stock. */
+.v1.poster {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1fr);
+  column-gap: 2.1cqw;
+  padding: 2.35cqw 3.1cqw 2.0cqw;
+}
+.v1.poster .intro { padding: 0; align-self: center; margin-bottom: 1.7cqw; }
+.v1.poster .intro p { margin: 0 0 1.0cqw; font-size: 1.72cqw; }
+.v1.poster .intro h1 { font-size: 4.58cqw; }
+.v1.poster .cover-event { left: 3.1cqw; bottom: 2.15cqw; font-size: 1.30cqw; }
+.v1.poster .coverpc {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  gap: .55cqw;
+  overflow: visible;
+}
+.v1.poster .coverpc img { object-position: 50% 43%; }
+.v1.poster figcaption, .v9.poster figcaption {
+  position: static;
+  width: auto;
+  padding: 0;
+  color: #bcd2ca;
+  background: transparent;
+  font-size: 1.25cqw;
+  line-height: 1.35;
+}
+.v5.visual {
+  grid-template-columns: minmax(0,.95fr) minmax(0,1fr);
+  grid-template-rows: repeat(2,minmax(0,1fr));
+  column-gap: 4.8cqw;
+  row-gap: 0;
+  padding: 3.65cqw 3.1cqw 2.5cqw;
+}
+.v5.visual header {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  align-self: end;
+}
+.v5.visual header .folio { position: absolute; grid-area: auto; top: 1.8cqw; right: 3.1cqw; }
+.v5.visual header h1 { font-size: 3.8cqw; }
+.v5.visual header p { max-width: 32cqw; margin-top: 1.25cqw; line-height: 1.6; }
+.v5 .slide-body { display: contents; }
+.v5 .media.clip {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  grid-template-rows: auto auto;
+  gap: .55cqw;
+}
+.v5 .clip .picture { width: 100%; aspect-ratio: 1000 / 980; }
+.v5 .clip figcaption { font-size: 1.3cqw; }
+.v5 .callouts { grid-column: 1; grid-row: 2; align-self: start; padding: 0; margin-top: 3.6cqw; gap: .9cqw; }
+.v5 .callouts div { display: grid; grid-template-columns: 4.3cqw minmax(0,1fr); align-items: baseline; }
+.v5 .callouts div + div { padding: 0; border: 0; }
+.v5 .callouts span { font-size: 1.45cqw; margin: 0; }
+.v5 .callouts b { font-size: 1.95cqw; }
+
+.v9.poster {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  padding: 2.45cqw 5.1cqw 2.05cqw;
+  align-items: center;
+}
+.v9.poster .dining-room { margin: 0; }
+.v9 .dining-room .photo { position: relative; isolation: isolate; }
+.v9 .dining-room img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(.52) sepia(.18) brightness(1.035);
+}
+/* The room picks up more blue from the glazing than the outdoor skyline. */
+.v9 .dining-room .photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 44%, rgb(191 179 159 / .68) 87%);
+  mix-blend-mode: color;
+}
+.v9.poster .dining-room figcaption { margin-top: .72cqw; }
+
+#slide-2 .v2 {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 2.9cqw 3.1cqw 2.1cqw;
+}
+
+#slide-2 header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+
+#slide-2 header h1 {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 3.05cqw;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+#slide-2 header p {
+  grid-column: 1 / -1;
+  margin: 0.5cqw 0 0;
+  font-size: 1.42cqw;
+  line-height: 1.45;
+}
+
+#slide-2 header .folio {
+  grid-area: 1 / 2;
+  justify-self: end;
+  font-size: 1.2cqw;
+  font-variant-numeric: tabular-nums;
+}
+
+#slide-2 .slide-body.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34.5cqw;
+  gap: 0.25cqw;
+  align-self: center;
+}
+
+#slide-2 .pair figure {
+  display: grid;
+  grid-template-rows: 35.55cqw auto;
+  gap: 0.65cqw;
+  margin: 0;
+}
+
+#slide-2 .pair .picture {
+  position: relative;
+  overflow: hidden;
+}
+
+#slide-2 .pair .picture img {
+  display: block;
+  position: absolute;
+  max-width: none;
+  height: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Align the forward-facing window glass in the two original photographs. */
+#slide-2 .pair figure:first-child img {
+  width: 81.5cqw;
+  top: -0.65cqw;
+}
+
+#slide-2 .pair figure:last-child img {
+  width: 34.5cqw;
+  top: -12.39cqw;
+}
+
+#slide-2 .pair figcaption {
+  padding: 0;
+  font-size: 1.24cqw;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+#slide-3 .arch-profile,
+#slide-6 .arch-functions {
+  display: grid;
+  padding: 3.5cqw 3.1cqw 2.7cqw;
+}
+
+#slide-3 .arch-profile header,
+#slide-6 .arch-functions header {
+  display: block;
+}
+
+#slide-3 .arch-profile .folio,
+#slide-6 .arch-functions .folio {
+  position: absolute;
+  grid-area: auto;
+  top: 3.2%;
+  right: 3.1%;
+}
+
+#slide-3 .profile-photo,
+#slide-6 .arch-functions figure {
+  margin: 0;
+  min-width: 0;
+}
+
+#slide-3 .profile-photo img,
+#slide-6 .arch-functions figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#slide-3 .profile-photo figcaption,
+#slide-6 .arch-functions figcaption {
+  margin-top: .65cqw;
+  font-size: 1.38cqw;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+#slide-3 .arch-profile {
+  grid-template-columns: minmax(0, .45fr) minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: center;
+  column-gap: 3.1cqw;
+}
+
+#slide-3 .arch-profile header h1 {
+  margin-bottom: 2.5cqw;
+  white-space: nowrap;
+}
+
+#slide-3 .arch-profile header p {
+  max-width: 15em;
+  margin: 0;
+  color: #334d50;
+  font-size: 1.62cqw;
+  line-height: 1.65;
+}
+
+#slide-3 .arch-profile header .comparison-limit {
+  margin-top: 1.3cqw;
+  color: #4d6568;
+  font-size: 1.38cqw;
+}
+
+#slide-6 .arch-functions {
+  grid-template-columns: 33cqw minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 5.5cqw;
+  row-gap: 1.3cqw;
+}
+
+#slide-6 .arch-functions header {
+  grid-area: 1 / 1;
+}
+
+#slide-6 .arch-functions header h1 {
+  font-size: 3.3cqw;
+  line-height: 1.2;
+}
+
+#slide-6 .building-study {
+  grid-area: 2 / 1;
+  align-self: center;
+  justify-self: end;
+  width: 29cqw;
+}
+
+#slide-6 .roof-equipment {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+}
+
+#slide-6 .look-down {
+  margin: 1.1cqw 0 0;
+  color: #4d6568;
+  font-size: 1.45cqw;
+  line-height: 1.4;
+}
+
+/* The tile spread pairs the full sample with a detail of the same surface. */
+.visual.v7,
+.visual.v8 {
+  display: block;
+  padding: 0;
+}
+.visual.v7 header,
+.visual.v8 header,
+.v7 .slide-body.split,
+.v8 .slide-body.glass,
+.v8 .palette {
+  display: contents;
+}
+.visual.v7 header .folio,
+.visual.v8 header .folio {
+  position: absolute;
+  top: 1.8cqw;
+  right: 3.1cqw;
+  z-index: 1;
+}
+.visual.v7 header h1,
+.visual.v8 header h1 {
+  position: absolute;
+  font-size: 3.45cqw;
+  font-weight: 300;
+  line-height: 1.32;
+  letter-spacing: -.035em;
+}
+.v7 header h1 {
+  top: 4.1cqw;
+  left: 4.7cqw;
+  width: 22cqw;
+  text-wrap: balance;
+}
+.v7 .callouts {
+  position: absolute;
+  top: 17.25cqw;
+  left: 4.7cqw;
+  display: grid;
+  gap: 1.5cqw;
+  padding: 0;
+}
+.v7 .callouts > div {
+  display: grid;
+  grid-template-columns: 4.4cqw auto;
+  align-items: baseline;
+}
+.v7 .callouts div + div,
+.v8 .callouts div + div {
+  padding: 0;
+  border: 0;
+}
+.v7 .callouts span,
+.v8 .callouts span {
+  margin: 0;
+  font-size: 1.36cqw;
+  font-weight: 400;
+}
+.v7 .callouts b,
+.v8 .callouts b {
+  font-size: 2.02cqw;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+}
+.v7 .media.contain {
+  position: absolute;
+  left: 14.5cqw;
+  bottom: 3.35cqw;
+  width: 27.4cqw;
+}
+.v7 .media.contain .picture,
+.v8 .media .picture {
+  background: transparent;
+}
+.v7 .media.contain img,
+.v8 .media img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.v7 figcaption,
+.v8 figcaption {
+  margin-top: .3cqw;
+  font-size: 1.27cqw;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.v7 .tile-detail {
+  position: absolute;
+  inset: 0 0 0 49.5cqw;
+  margin: 0;
+  overflow: hidden;
+}
+.v7 .tile-detail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 30% 50%;
+  transform: scale(1.34);
+  transform-origin: 38% 48%;
+}
+
+/* The elevation and the independent manufacturer's swatch each get a full view. */
+.v8 .media.street {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 57.4cqw;
+}
+.v8 .street figcaption {
+  padding-inline-start: 4.7cqw;
+}
+.v8 .palette .media {
+  position: absolute;
+  top: 8.0cqw;
+  left: 66.4cqw;
+  width: 23.4cqw;
+}
+.v8 header h1 {
+  left: 4.7cqw;
+  bottom: 4.6cqw;
+  margin: 0;
+}
+.v8 .palette .callouts {
+  position: absolute;
+  left: 61.6cqw;
+  right: 3.1cqw;
+  bottom: 4.35cqw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.1cqw;
+  align-items: start;
+  padding: 0;
+}
+.v8 .palette .callouts span {
+  margin-bottom: .55cqw;
+}
+.v8 .palette .callouts b {
+  font-size: 1.88cqw;
+  white-space: nowrap;
+}
+.v8::after {
+  content: "";
+  position: absolute;
+  bottom: 12.4cqw;
+  left: 4.7cqw;
+  right: 3.1cqw;
+  border-top: 1px solid #b8cbc4;
+}
+
+</style>
+
+<style id="space-age-spread">
+#slide-3 .era {
+  grid-template-columns: minmax(0, 1.57fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 3cqw;
+  row-gap: 1.3cqw;
+  padding: 2.65cqw 3.1cqw 2.1cqw;
+}
+#slide-3 .era header { grid-area: 1 / 1; display: block; }
+#slide-3 .era h1 { font-size: 3.3cqw; font-weight: 400; }
+#slide-3 .era header p { margin-top: .7cqw; font-size: 1.48cqw; line-height: 1.48; max-width: 35em; }
+#slide-3 .era .folio { position: absolute; top: 1.7cqw; right: 3.1cqw; }
+#slide-3 .era figure { margin: 0; }
+#slide-3 .era img { display: block; width: 100%; height: auto; }
+#slide-3 .era figcaption { margin-top: .48cqw; font-size: 1.36cqw; font-weight: 400; line-height: 1.32; }
+#slide-3 .era time { margin-right: .72cqw; font-variant-numeric: tabular-nums; color: #52686a; }
+#slide-3 .era .airport { grid-area: 2 / 1; width: 100%; align-self: end; }
+#slide-3 .era .studies {
+  grid-area: 1 / 2 / span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 1.55cqw;
+}
+#slide-3 .era .cafe { width: 88%; }
+#slide-3 .era .needle { width: 78%; align-self: end; }
+</style>
+<style id="blue-glass-spread">
+#slide-8 .blue-glass { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 1.1cqw; padding: 2.5cqw 3.1cqw 1.95cqw; }
+#slide-8 header { display: flex; justify-content: space-between; align-items: baseline; }
+#slide-8 h1 { font-size: 3.3cqw; font-weight: 350; }
+#slide-8 .facades { min-height: 0; display: grid; grid-template-columns: 1.08fr .9fr 1.05fr .97fr; gap: .9cqw; }
+#slide-8 figure { min-width: 0; min-height: 0; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .7cqw; }
+#slide-8 figure img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+#slide-8 figcaption { line-height: 1.3; font-size: 1.51cqw; font-weight: 400; }
+#slide-8 figcaption time { display: block; color: #52686a; font-size: 1.12cqw; line-height: 1.5; font-variant-numeric: tabular-nums; }
+#slide-8 .glass-process {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  column-gap: 3cqw;
+  border-top: 1px solid #b8cbc4;
+  padding-top: .95cqw;
+}
+#slide-8 .glass-process p, #slide-8 .glass-supply { margin: 0; line-height: 1.45; }
+#slide-8 .glass-process p { font-size: 1.52cqw; }
+#slide-8 .glass-process b {
+  margin-right: 1.2cqw;
+  font-weight: 500;
+  font-size: 1.72cqw;
+}
+#slide-8 .glass-supply {
+  border-top: 1px solid #d4ddd6;
+  padding-top: .68cqw;
+  color: #40595b;
+  font-size: 1.37cqw;
+}
+#slide-8 .glass-supply time { margin-right: 1.15cqw; font-variant-numeric: tabular-nums; }
+</style>
+<style id="tile-keywords">
+#slide-7 .tile-spread {
+  grid-template: auto minmax(0,1fr) / minmax(0,.79fr) minmax(0,1.21fr);
+  gap: 1.8cqw 4cqw;
+  padding: 2.5cqw 3.1cqw 2cqw;
+}
+#slide-7 header { grid-column: 1 / -1; }
+#slide-7 h1 { font-size: 3.3cqw; font-weight: 350; }
+#slide-7 .tile-context { display: grid; grid-template-rows: auto minmax(0,1fr); gap: 2.4cqw; }
+#slide-7 .tile-history p { margin: 0 0 .55cqw; font-size: 1.92cqw; line-height: 1.4; }
+#slide-7 .tile-history p span, #slide-7 figcaption span { margin-right: 1.25cqw; font-size: 1.36cqw; color: #52686a; }
+#slide-7 .tile-history .factory-date { margin: .4cqw 0 0 4.0cqw; font-size: 1.32cqw; line-height: 1.5; color: #40595b; }
+#slide-7 figure { min-width: 0; min-height: 0; margin: 0; display: grid; grid-template-rows: minmax(0,1fr) auto; gap: .7cqw; }
+#slide-7 img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#slide-7 .glazed-sample { width: 29.5cqw; margin-left: 4.0cqw; align-self: end; }
+#slide-7 .glazed-sample img { height: auto; }
+#slide-7 figcaption { font-size: 1.64cqw; line-height: 1.4; font-weight: 400; }
+#slide-7 .sheet-sample img { object-position: 50% 100%; }
+#slide-7 .sheet-sample figcaption { font-size: 1.9cqw; }
+#slide-7 .sheet-sample { width: min(100%, 46.2cqw); justify-self: center; }
+</style>
+<style id="speaker-cues">
+#slide-2 .pair figcaption { display: flex; align-items: baseline; gap: .85cqw; }
+#slide-2 .pair figcaption strong { font-size: 1.62cqw; font-weight: 400; }
+#slide-2 .pair figcaption span { color: #52686a; }
+#slide-9 .dining-room figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5cqw; }
+#slide-9 .window-cue { font-size: 1.65cqw; font-weight: 400; color: #fff8e5; }
+</style>
+<style id="ruitian-roof-study">
+#slide-6 .roof-study {
+  padding: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+}
+#slide-6 header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 2.9cqw 3.1cqw 0;
+}
+#slide-6 h1 { font-size: 3.25cqw; font-weight: 350; }
+#slide-6 .roof-views {
+  display: grid;
+  grid-template-columns: 43fr 18.8fr 33.5fr;
+  gap: .72cqw;
+  margin-right: 2.7cqw;
+  align-items: start;
+  align-self: center;
+}
+#slide-6 figure { margin: 0; min-width: 0; }
+#slide-6 figure img { display: block; width: 100%; height: auto; }
+#slide-6 figcaption { margin-top: .7cqw; font-size: 1.55cqw; font-weight: 400; line-height: 1.4; }
+#slide-6 figcaption small { display: block; color: #52686a; font-size: 1.24cqw; line-height: 1.45; }
+#slide-6 .whole-view figcaption { margin-left: 3.1cqw; }
+#slide-6 .window-view { margin-top: 2.27cqw; }
+#slide-6 .equipment-view {
+  margin: 5.1cqw 0 0 1.45cqw;
+  border-left: 1px solid #b8cbc4;
+  padding: 0 0 0 1.65cqw;
+}
+#slide-6 .look-down {
+  margin: 0 3.1cqw 2.1cqw;
+  font-size: 1.35cqw;
+  line-height: 1.45;
+  color: #4d6568;
+}
+</style>
+  <style>
+      .folio a, .cover-event a, .dining-room figcaption a { color: inherit; text-decoration: none; }
+      .dining-room figcaption a { pointer-events: auto; }
+      .folio a:hover, .cover-event a:hover, .dining-room figcaption a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <span class="screen-status" aria-live="polite" id="slide-state"></span>
+    <main class="stage" aria-label="周会投屏。方向键翻页，F 切换全屏。">
+      <section class="page" id="slide-1" aria-label="第 1 页：楼顶停着一只飞碟">
+        <div class="canvas visual v1 poster">
+          <div class="intro">
+            <p>从上海街头抬头看</p>
+            <h1>楼顶停着一只飞碟</h1>
+            <span class="cover-event"><a href="sources.html#p1">团队周会分享</a></span>
+          </div>
+          <figure class="media coverpc">
+            <div class="picture">
+              <img src="assets/radisson-rooftop-genovision.jpg" alt="从街头看上海新世界丽笙大酒店的圆顶">
+            </div>
+            <figcaption>
+              上海新世界丽笙大酒店
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        class="page"
+        id="slide-2"
+        aria-label="第 2 页：这些楼怎么都有一圈窗？"
+      >
+        <div class="canvas visual v2">
+          <header>
+            <span class="folio"><a href="sources.html#p2" aria-label="第 2 页素材出处">02</a></span>
+            <h1>这些楼怎么都有一圈窗？</h1>
+            <p>楼顶的一圈窗，让我想起小时候去过的旋转餐厅。</p>
+          </header>
+          <div class="slide-body pair">
+            <figure class="media street">
+              <div class="picture">
+                <img
+                  src="assets/ocean-shipping-building.jpg"
+                  alt="上海海神诺富特大酒店楼顶"
+                />
+              </div>
+              <figcaption><strong>50 楼旋转餐厅</strong><span>上海海神诺富特大酒店</span></figcaption>
+            </figure>
+            <figure class="media street">
+              <div class="picture">
+                <img src="assets/shanghai-broadcasting-tower.jpg" alt="上海广播大厦楼顶">
+              </div>
+              <figcaption><strong>楼顶原设计为观光厅</strong><span>上海广播大厦</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="slide-3" aria-label="第 3 页：为什么连餐厅都像飞船？">
+        <div class="canvas visual v3 era">
+          <header>
+            <span class="folio"><a href="sources.html#p3" aria-label="第 3 页素材出处">03</a></span>
+            <h1>为什么连餐厅都像飞船？</h1>
+            <p>美苏太空竞赛<br>1957 年，首颗人造卫星升空。1961 年，加加林绕地球飞行。</p>
+          </header>
+          <figure class="airport">
+            <img src="assets/lax-theme-building.jpg" alt="洛杉矶机场的主题建筑，两道白色拱架之间悬着圆盘形餐厅">
+            <figcaption><time datetime="1961">1961 年建成</time>洛杉矶国际机场 · 拱架之间的圆盘餐厅</figcaption>
+          </figure>
+          <div class="studies">
+            <figure class="cafe">
+              <img src="assets/panns-coffee-shop.jpg" alt="从停车场看潘恩咖啡馆，白色屋檐朝路口高高挑起">
+              <figcaption><time datetime="1958">1958 年建成</time>潘恩咖啡馆（Pann’s）<br>高高挑起的屋檐，吸引路过的司机</figcaption>
+            </figure>
+            <figure class="needle">
+              <img src="assets/space-needle.jpg" alt="西雅图太空针塔上部，飞碟形的观景层架在细长的塔身上">
+              <figcaption><time datetime="1962">1962 年世博会</time>西雅图太空针塔 · 飞碟形塔顶</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="slide-4" aria-label="第 4 页：餐厅和塔楼之间，留出了一座花园">
+        <div class="canvas visual v4 roof-spread">
+          <header>
+            <span class="folio"><a href="sources.html#p4" aria-label="第 4 页素材出处">04</a></span>
+            <h1>餐厅和塔楼之间，<br>留出了一座花园</h1>
+          </header>
+          <figure class="roof-closeup">
+            <div class="roof-crop">
+              <img src="assets/jin-jiang-tower.jpg" width="818" height="1270" alt="新锦江大酒店屋顶近景，圆盘形餐厅的环窗下方可见立柱与开敞层">
+              <span class="garden-label"><span>原设计为空中花园</span></span>
+            </div>
+            <figcaption>上方圆盘是双层旋转餐厅，下面一层柱间敞开。</figcaption>
+          </figure>
+          <div class="roof-studies">
+            <figure class="tower-context">
+            <img src="assets/jin-jiang-tower-overview.jpg" width="1530" height="1920" alt="上海新锦江大酒店全景，旋转餐厅位于塔楼顶部">
+            <figcaption>上海新锦江大酒店 · 1990 年竣工</figcaption>
+          </figure>
+            <figure class="window-view">
+              <img src="assets/blue-heaven-window-seats.jpg" width="1080" height="720" alt="新锦江大酒店蓝天旋转餐厅内景，一排餐桌沿弧形落地窗展开，窗外可见上海市区">
+              <figcaption>蓝天旋转餐厅的窗边座位 · 2020 年</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="slide-5" aria-label="第 5 页：会转的是环形地台">
+        <div class="canvas visual v5">
+          <header>
+            <span class="folio"><a href="sources.html#p5" aria-label="第 5 页素材出处">05</a></span>
+            <h1>会转的是环形地台</h1>
+            <p>盯住一张桌子，看它和窗户的位置怎么变。</p>
+          </header>
+          <div class="slide-body split">
+            <figure class="media clip">
+              <div class="picture">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label="旋转餐厅地台运行演示，16 秒"
+                  poster="assets/revolving-platform-poster.png"
+                  src="assets/revolving-platform.mp4"
+                >
+                  浏览器不支持此视频播放。
+                </video>
+              </div>
+              <figcaption>16 秒原理演示 · 局部台面移开，转速加快</figcaption>
+            </figure>
+            <div class="callouts">
+              <div><span>在动</span><b>桌椅随地台旋转</b></div>
+              <div><span>不动</span><b>窗墙和屋顶</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="slide-6" aria-label="第 6 页：圆顶里可以是餐厅，也可以是机房">
+        <div class="canvas visual v6 roof-study">
+          <header><h1>圆顶里可以是餐厅，也可以是机房</h1><span class="folio"><a href="sources.html#p6" aria-label="第 6 页素材出处">06</a></span></header>
+          <div class="roof-views">
+            <figure class="whole-view">
+              <img src="assets/ruitian-building.png" width="677" height="454" alt="街对面的正定瑞天大厦全景，圆塔从商场楼身向上伸出">
+              <figcaption>正定瑞天大厦<small>全景</small></figcaption>
+            </figure>
+            <figure class="window-view">
+              <img src="assets/ruitian-tower-windows.png" width="204" height="170" alt="瑞天大厦塔顶特写，钟面下方是一圈绿色玻璃窗">
+              <figcaption>塔顶绿窗<small>原设计为旋转餐厅</small></figcaption>
+            </figure>
+            <figure class="equipment-view">
+              <img src="assets/rooftop-equipment.png" alt="圆顶容纳电梯机房的通用示意图">
+              <figcaption>电梯机房<small>通用示意（AI 生成）</small></figcaption>
+            </figure>
+          </div>
+          <p class="look-down">再往楼身看，还能看到小瓷砖和蓝玻璃。</p>
+        </div>
+      </section>
+
+      <section class="page" id="slide-7" aria-label="第 7 页：小瓷砖为什么能铺满外墙？">
+        <div class="canvas visual tile-spread">
+          <header><h1>小瓷砖为什么能铺满外墙？</h1><span class="folio"><a href="sources.html#p7" aria-label="第 7 页素材出处">07</a></span></header>
+          <div class="tile-context">
+            <div class="tile-history">
+              <p><span>需求</span>城镇扩建，外墙用砖多</p>
+              <p><span>供货</span>佛山瓷砖成批供应</p>
+              <p class="factory-date">1987 年，佛山从日本引进的陶瓷马赛克生产线试产。</p>
+            </div>
+            <figure class="glazed-sample">
+              <img src="assets/glazed-mosaic-tiles.jpg" alt="白色亮釉小方砖的表面与砖缝">
+              <figcaption><span>打理</span>釉面光亮，容易擦洗</figcaption>
+            </figure>
+          </div>
+          <figure class="sheet-sample">
+            <img src="assets/mosaic-sheet-backing.jpg" alt="一联白色小方砖被双手翻起，一侧露出砖面，弯起的一侧露出网背">
+            <figcaption><span>铺贴</span>整张上墙，也能包圆柱</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="page" id="slide-8" aria-label="第 8 页：为什么那时的楼常用蓝玻璃？">
+        <div class="canvas visual blue-glass">
+          <header><h1>为什么那时的楼常用蓝玻璃？</h1><span class="folio"><a href="sources.html#p8" aria-label="第 8 页素材出处">08</a></span></header>
+          <div class="facades">
+              <figure><img src="assets/juxian-post-office.jpg" alt="县城街口的邮电大厦，白色釉面砖沿弧形转角接上一片蓝玻璃"><figcaption>山东莒县 · 邮电大厦<time datetime="1995">1995 年建成</time></figcaption></figure>
+              <figure><img src="assets/jilin-jianye-facade.jpg" alt="吉林建业大厦圆弧形的蓝色玻璃立面，上方是碟形餐厅"><figcaption>吉林市 · 建业大厦<time datetime="1995">1995 年建成</time></figcaption></figure>
+              <figure><img src="assets/citic-plaza.jpg" alt="广州中信广场主楼和裙楼；主楼蓝银色玻璃幕墙间有两道竖线"><figcaption>广州 · 中信广场<time datetime="1997">1997 年建成</time></figcaption></figure>
+              <figure><img src="assets/zhongguancun-startup-building.jpg" alt="北京中关村创业大厦入口上方的大幅深蓝色玻璃幕墙"><figcaption>北京 · 中关村创业大厦<time datetime="1999">1999 年投用</time></figcaption></figure>
+          </div>
+          <div class="glass-process">
+            <p><b>本体着色</b>着色剂熔进玻璃</p>
+            <p><b>表面镀膜</b>薄膜改变反光，整面墙要控制色差</p>
+          </div>
+          <p class="glass-supply"><time datetime="1993">1993 年</time>淄博建成宝石蓝和茶色玻璃生产线。城镇扩建时，彩色玻璃已能成批供货。</p>
+        </div>
+      </section>
+      <section class="page" id="slide-9" aria-label="第 9 页：上海新锦江大酒店 · 蓝天旋转餐厅">
+        <div class="canvas visual v9 poster">
+          <figure class="dining-room">
+            <div class="photo">
+              <img src="assets/blue-heaven-dining-room.jpg" width="2000" height="1069" alt="新锦江大酒店蓝天旋转餐厅的窗边餐桌，窗外是上海市区">
+            </div>
+            <figcaption><span class="window-cue">座位没换，窗外已是另一片街区。</span><span><a href="sources.html#p9">上海新锦江大酒店 · 蓝天旋转餐厅</a></span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <script>
+      const pages = [...document.querySelectorAll(".page")],
+        statusLine = document.querySelector("#slide-state");
+      let index = 0;
+      function showSlide(n, updateHash = true) {
+        if (n < 0 || n >= pages.length) return;
+        pages.forEach((p, i) => {
+          p.hidden = i !== n;
+          if (i !== n) p.querySelector("video")?.pause();
+        });
+        index = n;
+        statusLine.textContent =
+          pages[n].getAttribute("aria-label") || "第 " + (n + 1) + " 页";
+        const nextHash = "#slide-" + (n + 1);
+        if (updateHash && location.hash !== nextHash) {
+          try {
+            history.replaceState(null, "", nextHash);
+          } catch {
+            location.hash = nextHash;
+          }
+        }
+      }
+      function fromHash() {
+        const m = /^#slide-(\d+)$/.exec(location.hash);
+        showSlide(
+          m && +m[1] >= 1 && +m[1] <= pages.length ? +m[1] - 1 : 0,
+          false,
+        );
+      }
+      async function fullScreen() {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.fullscreenEnabled)
+            await document.documentElement.requestFullscreen();
+        } catch {}
+      }
+      const video = document.querySelector("video");
+      video.addEventListener("ended", () => {
+        if (document.activeElement === video) video.blur();
+      });
+      window.addEventListener("hashchange", fromHash);
+      window.addEventListener("keydown", (e) => {
+        if (
+          e.defaultPrevented ||
+          e.altKey ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.isComposing
+        )
+          return;
+        const key = e.key;
+        if (key.toLowerCase() === "f") {
+          if (!e.repeat) {
+            e.preventDefault();
+            fullScreen();
+          }
+          return;
+        }
+        const nav = {
+          ArrowRight: index + 1,
+          PageDown: index + 1,
+          ArrowLeft: index - 1,
+          PageUp: index - 1,
+          Home: 0,
+          End: pages.length - 1,
+        };
+        if (Object.hasOwn(nav, key)) {
+          e.preventDefault();
+          showSlide(nav[key]);
+          return;
+        }
+        if (
+          key === " " &&
+          !e.target.closest("video,button,a,select,input,textarea")
+        ) {
+          e.preventDefault();
+          showSlide(index + (e.shiftKey ? -1 : 1));
+        }
+      });
+      fromHash();
+    </script>
+  </body>
+</html>
