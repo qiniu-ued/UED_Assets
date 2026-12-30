@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="何嘉萍的香水入门分享：先认识香水的构成、来源和分类，再通过日常问题理解气味变化、试香、选择、使用与保存。">
+  <meta name="author" content="何嘉萍">
+  <meta name="theme-color" content="#101710">
+  <!-- 内容来源记录：NIDCD https://www.nidcd.nih.gov/health/smell-disorders ；IFRA https://ifrafragrance.org/about-fragrance/how-is-fragrance-made 、https://ifrafragrance.org/about-fragrance/this-is-a-fragrance-2 ；DermNet https://dermnetnz.org/topics/fragrance-allergy ；基础概念补充 https://en.wikipedia.org/wiki/Perfume 。资料核对日期：2026-12-17。 -->
+  <title>认识香水：从基础到日常问题</title>
+  <style>
+:root { color-scheme: dark; --bg:#101710; --surface:#192219; --line:#344233; --text:#f0efdf; --muted:#b7c1af; --accent:#d8bd88; --sage:#9fb18e; --rail:248px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:86px; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; font-size:16px; line-height:1.75; }
+button,input { font:inherit; }
+button,a,input { -webkit-tap-highlight-color:transparent; }
+button,a { touch-action:manipulation; }
+a { color:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.4; }
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+[hidden] { display:none!important; }
+.skip-link { position:fixed; left:20px; top:-70px; z-index:100; padding:10px 16px; background:var(--accent); color:#101710; }
+.skip-link:focus { top:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.topbar { position:fixed; inset:0 0 auto; height:68px; z-index:30; display:flex; align-items:center; gap:20px; padding:0 28px; border-bottom:1px solid var(--line); background:rgba(16,23,16,.97); }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-size:17px; font-weight:600; white-space:nowrap; }
+.brand-mark { width:16px; height:23px; border:1.5px solid var(--accent); border-radius:3px 3px 5px 5px; position:relative; }
+.brand-mark::before { content:""; position:absolute; top:-6px; left:4px; width:5px; height:4px; border:1px solid var(--accent); }
+.topbar .meta { font-size:12px; color:var(--muted); margin-right:auto; }
+.search-box { display:flex; align-items:center; gap:8px; max-width:260px; }
+.search-box input { min-width:0; width:210px; padding:7px 10px; background:#202b20; color:var(--text); border:1px solid var(--line); border-radius:6px; font-size:13px; }
+.search-box input::placeholder { color:var(--muted); }
+.action { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--text); font-size:13px; white-space:nowrap; }
+.action:hover { background:#273327; }
+.action.primary { border-color:#8b9679; background:#d4dbc3; color:#182016; font-weight:600; }
+.menu-toggle { display:none; }
+.progress { position:absolute; left:0; bottom:-1px; height:2px; width:0; background:var(--accent); transition:width .2s; }
+.sidebar { position:fixed; inset:68px auto 0 0; width:var(--rail); padding:22px 18px 30px; overflow:auto; border-right:1px solid var(--line); background:#141d14; z-index:25; scrollbar-width:thin; scrollbar-color:#59684d transparent; }
+.sidebar-intro { margin:0 10px 20px; color:var(--muted); font-size:12px; letter-spacing:.1em; }
+.nav-group { margin:22px 10px 8px; color:var(--accent); font-size:11px; letter-spacing:.09em; }
+.toc-link { display:flex; gap:9px; align-items:baseline; margin:3px 0; padding:7px 9px; color:var(--muted); text-decoration:none; line-height:1.6; font-size:12px; border-radius:5px; border-left:2px solid transparent; }
+.toc-link span:first-child { color:#7f9075; flex:0 0 20px; font-variant-numeric:tabular-nums; }
+.toc-link:hover { color:var(--text); background:#202b20; }
+.toc-link[aria-current="true"] { color:var(--text); border-left-color:var(--accent); background:#263225; }
+.toc-link[aria-current="true"] span:first-child { color:var(--accent); }
+main { margin-left:var(--rail); padding:68px 0 84px; }
+.slide { max-width:1260px; margin:0 auto; padding:58px 6.5% 60px; border-bottom:1px solid var(--line); scroll-margin-top:0; }
+.section-top { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
+.eyebrow { margin:0 0 17px; color:var(--sage); font-size:12px; letter-spacing:.1em; }
+.page-label { color:#83947a; font-size:12px; font-variant-numeric:tabular-nums; }
+h1,h2,h3,p { overflow-wrap:break-word; }
+h1,h2,h3 { margin:0; line-height:1.4; }
+h2 { font-size:clamp(25px,2.6vw,37px); font-weight:600; letter-spacing:-.03em; }
+.lead { max-width:820px; margin:17px 0 34px; color:var(--muted); font-size:16px; line-height:1.8; }
+.cover { min-height:calc(100vh - 68px); position:relative; display:flex; align-items:center; overflow:hidden; padding-top:80px; padding-bottom:115px; background:radial-gradient(ellipse at 82% 50%,#36422c44,transparent 65%); }
+.cover-copy { max-width:68%; position:relative; z-index:1; }
+.cover .eyebrow { color:var(--accent); margin-bottom:26px; }
+h1 { font-size:clamp(44px,5vw,72px); font-weight:500; letter-spacing:-.04em; line-height:1.3; }
+h1 span { display:block; font-size:.55em; margin-top:18px; font-weight:400; letter-spacing:.02em; }
+.cover .lead { max-width:490px; margin:28px 0; font-size:17px; }
+.byline { color:var(--sage); font-size:13px; }
+.byline span { margin:0 10px; opacity:.5; }
+.route { display:flex; flex-wrap:wrap; gap:18px; margin-top:38px; }
+.route a { text-decoration:none; font-size:12px; color:var(--accent); border-bottom:1px solid #6c7050; padding-bottom:4px; }
+.bottle-art { position:absolute; right:1%; width:39%; max-height:83%; opacity:.94; }
+.cover-bottom { position:absolute; bottom:32px; left:6.5%; right:6.5%; display:flex; justify-content:space-between; gap:20px; color:#8d9e80; font-size:11px; }
+.panels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:38px 0 20px; }
+.panels-2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:50px; }
+.panel { border-top:1px solid #536346; padding-top:20px; }
+.panel-number { display:block; font-size:12px; color:var(--accent); letter-spacing:.08em; margin-bottom:17px; }
+.panel h3 { font-size:18px; font-weight:550; }
+.panel p { color:var(--muted); font-size:15px; margin:16px 0 0; line-height:1.9; }
+.table-scroll { margin:30px 0 15px; max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:2px; }
+table { width:100%; min-width:650px; border-collapse:collapse; font-size:14px; text-align:left; }
+th,td { padding:17px 19px; vertical-align:top; border-bottom:1px solid #2d392a; }
+thead th { background:#293527; color:#e0e4cf; font-weight:550; }
+tbody th { width:21%; color:var(--text); font-weight:500; white-space:normal; }
+tbody td { color:var(--muted); }
+tbody tr:nth-child(even) { background:#1b251a; }
+tbody tr:last-child th,tbody tr:last-child td { border-bottom:0; }
+.next-thought { display:flex; align-items:baseline; gap:18px; margin-top:40px; color:var(--accent); padding-top:18px; }
+.next-thought span { flex-shrink:0; color:#849579; font-size:11px; letter-spacing:.08em; }
+.next-thought p { margin:0; font-size:13px; line-height:1.8; }
+.takeaway { margin:32px 0 0; padding:22px 0; color:var(--accent); font-size:19px; line-height:1.7; }
+.case-choice { margin-top:30px; padding:22px; background:var(--surface); border-left:2px solid var(--sage); }
+.case-choice > p:first-child { margin:0 0 15px; font-size:13px; color:var(--sage); }
+.choice-options { display:flex; flex-wrap:wrap; gap:12px; }
+.choice-options button { border:1px solid #68775b; background:transparent; color:var(--text); border-radius:5px; padding:8px 14px; font-size:13px; }
+.choice-options button[aria-pressed="true"] { background:#d5dcc6; border-color:#d5dcc6; color:#182016; }
+.choice-feedback { margin:18px 0 0; color:var(--muted); font-size:13px; }
+.search-status { margin:20px 6.5%; color:var(--accent); font-size:14px; }
+.bottom-nav { position:fixed; left:var(--rail); right:0; bottom:0; height:58px; background:rgba(16,23,16,.97); display:flex; align-items:center; justify-content:center; gap:22px; border-top:1px solid var(--line); z-index:20; }
+.bottom-nav button { min-width:82px; }
+.bottom-nav output { min-width:75px; text-align:center; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.key-hint { position:absolute; right:24px; color:#85977a; font-size:11px; }
+.backdrop { display:none; }
+body.presenting .sidebar,body.presenting .search-box,body.presenting .topbar .meta,body.presenting .print-button { display:none; }
+body.presenting main { margin-left:0; height:100vh; padding:68px 0 58px; overflow:auto; }
+body.presenting .slide { min-height:calc(100vh - 126px); padding:35px 6% 30px; border:0; }
+body.presenting .slide:not(.is-active) { display:none; }
+body.presenting .slide.cover { display:flex; padding-top:45px; padding-bottom:90px; }
+body.presenting .bottom-nav { left:0; }
+body.presenting h2 { font-size:clamp(25px,3vw,40px); }
+body.presenting .lead { margin-bottom:24px; }
+body.presenting .panels { margin-top:28px; }
+body.presenting .next-thought { margin-top:24px; }
+@media(min-width:1700px) { .slide { padding-left:80px; padding-right:80px; } }
+@media(max-width:1100px) { :root { --rail:218px; } .topbar { gap:14px; padding:0 20px; } .topbar .meta { display:none; } .brand { margin-right:auto; } .panels { gap:20px; } .panel h3 { font-size:17px; } .panel p { font-size:14px; } .cover-copy { max-width:72%; } .bottle-art { right:-3%; width:40%; opacity:.75; } .key-hint { display:none; } }
+@media(max-width:800px) {
+  :root { --rail:0px; } html { scroll-padding-top:76px; } .topbar { height:62px; padding:0 15px; gap:10px; } .brand { font-size:15px; } .brand-mark { width:13px; height:20px; } .brand-mark::before { left:3px; }
+  .menu-toggle { display:inline-flex; min-width:36px; padding:6px; } .search-box { display:none; } .print-button { display:none; } .action { font-size:12px; padding:7px 9px; }
+  .sidebar { width:285px; inset:62px auto 0 0; transform:translateX(-101%); transition:transform .2s; } body.menu-open .sidebar { transform:translateX(0); } body.menu-open .backdrop { display:block; position:fixed; inset:62px 0 0; border:0; background:#0009; z-index:24; }
+  main { padding-top:62px; } .slide { padding:40px 24px 45px; } h2 { font-size:26px; } .lead { font-size:15px; margin-top:16px; margin-bottom:28px; } .eyebrow { font-size:11px; letter-spacing:.03em; }
+  .cover { min-height:calc(100svh - 62px); align-items:flex-start; padding-top:66px; padding-bottom:85px; } .cover-copy { max-width:100%; } h1 { font-size:48px; } h1 span { font-size:.5em; } .cover .lead { max-width:300px; font-size:15px; } .bottle-art { right:-65px; bottom:50px; width:260px; opacity:.2; } .byline { font-size:12px; } .route { gap:14px; } .cover-bottom { left:24px; right:24px; font-size:10px; } .cover-bottom span { max-width:150px; text-align:right; }
+  .panels,.panels-2 { grid-template-columns:1fr; gap:24px; margin-top:28px; } .panel { padding-top:16px; } .panel-number { float:left; margin:1px 15px 0 0; } .panel h3 { font-size:19px; } .panel p { font-size:16px; line-height:1.85; margin-top:13px; } table { font-size:14px; min-width:630px; } th,td { padding:15px; }
+  .next-thought { display:block; margin-top:30px; padding-top:0; } .next-thought p { margin-top:7px; font-size:14px; } .takeaway { font-size:18px; } .bottom-nav { left:0; } .page-label { font-size:10px; }
+  body.presenting .menu-toggle { display:none; } body.presenting main { padding-top:62px; } body.presenting .slide { padding:27px 24px 35px; } body.presenting .slide.cover { min-height:calc(100svh - 120px); padding-top:50px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none!important; } }
+@media print {
+  @page { size:A4 landscape; margin:14mm; } :root { color-scheme:light; } body { background:white; color:#172116; font-size:11pt; } .topbar,.sidebar,.bottom-nav,.backdrop,.skip-link,.search-status,.case-choice { display:none!important; }
+  main,body.presenting main { margin:0; padding:0; height:auto; overflow:visible; } .slide,.slide[hidden],body.presenting .slide:not(.is-active) { display:block!important; min-height:0; max-width:none; margin:0; padding:0 0 8mm; border:0; break-after:page; } .slide:last-child { break-after:auto; }
+  .cover { min-height:150mm!important; background:none; } .cover-copy { max-width:70%; } .cover h1 { font-size:40pt; } .cover .bottle-art { opacity:1; width:30%; } .cover-bottom { display:none; } .route a { color:#3c4b30; }
+  h2,body.presenting h2 { font-size:25pt; color:#172116; } h3 { color:#172116; } .lead,.panel p,.byline,.eyebrow,.page-label,.next-thought p,.next-thought span { color:#46513e; } .panel h3 { font-size:15pt; } .panel p { font-size:11pt; } .panels { margin-top:8mm; gap:9mm; } .panel-number { color:#5e684b; }
+  .table-scroll { overflow:visible; border-color:#bac3b0; } table { min-width:0; font-size:10pt; } th,td,tbody th,tbody td { color:#172116; border-color:#c9d0c1; padding:10px 13px; } thead th { background:#e3e8d9; color:#172116; } tbody tr:nth-child(even) { background:#f0f3eb; }
+  .takeaway { color:#46513e; } .next-thought { margin-top:6mm; } a { text-decoration:none; } .route { gap:8mm; }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="topbar">
+    <button id="menu-button" class="action menu-toggle" type="button" aria-controls="contents" aria-expanded="false" aria-label="展开或收起目录">目录</button>
+    <a class="brand" href="#s-01" data-index="0"><span class="brand-mark" aria-hidden="true"></span>认识香水</a>
+    <span class="meta">何嘉萍 / 2026.12.25</span>
+    <label class="search-box"><span class="sr-only">搜索分享内容</span><input id="search" type="search" placeholder="搜索内容，⌘ / Ctrl K" autocomplete="off" aria-controls="content" aria-describedby="search-status"></label>
+    <button id="print-button" class="action print-button" type="button">打印</button>
+    <button id="mode-button" class="action primary" type="button" aria-pressed="false">演示模式</button>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+  </header>
+  <button id="backdrop" class="backdrop" type="button" aria-label="关闭目录"></button>
+  <nav id="contents" class="sidebar" aria-label="分享目录"><p class="sidebar-intro">先认识基础，再解答问题</p><p class="nav-group">认识香水</p><a class="toc-link" href="#s-01" data-index="0"><span>01</span><span>认识香水：从基础到日常问题</span></a><a class="toc-link" href="#s-02" data-index="1"><span>02</span><span>香水是什么</span></a><p class="nav-group">香水的来源</p><a class="toc-link" href="#s-03" data-index="2"><span>03</span><span>香水的起源与发展</span></a><a class="toc-link" href="#s-04" data-index="3"><span>04</span><span>香气材料从哪里来</span></a><a class="toc-link" href="#s-05" data-index="4"><span>05</span><span>从香气材料到一瓶香水</span></a><p class="nav-group">香水的分类</p><a class="toc-link" href="#s-06" data-index="5"><span>06</span><span>按气味风格分类</span></a><a class="toc-link" href="#s-07" data-index="6"><span>07</span><span>按浓度类别认识香水</span></a><p class="nav-group">气味感受与变化</p><a class="toc-link" href="#s-08" data-index="7"><span>08</span><span>为什么别人喷着好闻，我却不喜欢？</span></a><a class="toc-link" href="#s-09" data-index="8"><span>09</span><span>我希望香水带来什么感觉？</span></a><a class="toc-link" href="#s-10" data-index="9"><span>10</span><span>闻得到，却说不出是什么味？</span></a><a class="toc-link" href="#s-11" data-index="10"><span>11</span><span>同样是花香，为什么差别这么大？</span></a><a class="toc-link" href="#s-12" data-index="11"><span>12</span><span>为什么刚喷喜欢，过一会儿却不喜欢？</span></a><a class="toc-link" href="#s-13" data-index="12"><span>13</span><span>晚一点再闻，你的选择会改变吗？</span></a><p class="nav-group">使用表现</p><a class="toc-link" href="#s-14" data-index="13"><span>14</span><span>纸上好闻，上皮肤也一样吗？</span></a><a class="toc-link" href="#s-15" data-index="14"><span>15</span><span>自己闻不到，别人还能闻到？</span></a><a class="toc-link" href="#s-16" data-index="15"><span>16</span><span>留香很久，就会一直很浓吗？</span></a><a class="toc-link" href="#s-17" data-index="16"><span>17</span><span>浓度越高，就一定更持久吗？</span></a><p class="nav-group">选择与使用</p><a class="toc-link" href="#s-18" data-index="17"><span>18</span><span>第一次选香，应该先试哪一款？</span></a><a class="toc-link" href="#s-19" data-index="18"><span>19</span><span>怎样试，才更接近日常使用的感受？</span></a><a class="toc-link" href="#s-20" data-index="19"><span>20</span><span>现在，你会留下样品A还是B？</span></a><a class="toc-link" href="#s-21" data-index="20"><span>21</span><span>选好了，怎样喷才适合日常场景？</span></a><a class="toc-link" href="#s-22" data-index="21"><span>22</span><span>天然香水，皮肤就一定更能接受吗？</span></a><a class="toc-link" href="#s-23" data-index="22"><span>23</span><span>放久以后，香味为什么变了？</span></a><a class="toc-link" href="#s-24" data-index="23"><span>24</span><span>为什么别人适合，我却不喜欢？</span></a><p class="nav-group">延伸阅读</p><a class="toc-link" href="#s-25" data-index="24"><span>25</span><span>植物的哪些部位能提供香气？</span></a><a class="toc-link" href="#s-26" data-index="25"><span>26</span><span>哪些分子会让人联想到熟悉的味道？</span></a><a class="toc-link" href="#s-27" data-index="26"><span>27</span><span>馥奇、西普这些名称，应该怎样理解？</span></a></nav>
+  <main id="content" tabindex="-1"><p id="search-status" class="search-status" role="status" hidden></p><section id="s-01" class="slide cover" data-index="0" data-chapter="认识香水" aria-labelledby="title-01">
+  <div class="cover-copy"><p class="eyebrow">香水沙龙</p><h1 id="title-01">认识香水<span>从基础到日常问题</span></h1>
+  <p class="lead">香水是什么、怎么来的、有哪些分类，再解答日常使用中的疑问</p><p class="byline">何嘉萍 <span aria-hidden="true">/</span> <time datetime="2026-12-25">2026.12.25</time></p>
+  <div class="route"><a href="#s-02" data-index="1">01 基础认识</a><a href="#s-08" data-index="7">02 日常问题</a><a href="#s-25" data-index="24">03 延伸阅读</a></div></div><svg class="bottle-art" viewBox="0 0 380 430" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop stop-color="#d5ded1" stop-opacity=".23"/><stop offset=".45" stop-color="#f1ebd9" stop-opacity=".05"/><stop offset="1" stop-color="#bcc8b7" stop-opacity=".26"/></linearGradient>
+    <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c6ad7b" stop-opacity=".72"/><stop offset="1" stop-color="#98875d" stop-opacity=".23"/></linearGradient>
+  </defs>
+  <ellipse cx="190" cy="397" rx="125" ry="12" fill="#000" opacity=".18"/>
+  <path d="M278 357c29-39 40-79 42-123m-10 50c-28-5-42-27-36-47 22 4 39 21 36 47m9-33c22-11 34-30 30-51-22 5-34 25-30 51" fill="none" stroke="#879b78" stroke-width="2" opacity=".65"/>
+  <rect x="149" y="47" width="82" height="70" rx="6" fill="#bac1a8"/>
+  <path d="M159 52v60m12-60v60m12-60v60m12-60v60m12-60v60m12-60v60" stroke="#6d785e" opacity=".45"/>
+  <rect x="166" y="117" width="48" height="34" fill="url(#glass)" stroke="#c5cdb9" stroke-opacity=".5"/>
+  <rect x="91" y="148" width="198" height="239" rx="24" fill="url(#glass)" stroke="#d4dac4" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M103 262h174v98q0 15-15 15H118q-15 0-15-15z" fill="url(#liquid)"/>
+  <path d="M111 176v150m164-150v150" stroke="#edf1e2" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+  <rect x="123" y="207" width="134" height="99" rx="2" fill="#e7e4d4" opacity=".93"/>
+  <text x="190" y="243" text-anchor="middle" font-family="serif" font-size="16" letter-spacing="4" fill="#39402f">PERFUME</text>
+  <path d="M165 258h50" stroke="#8e967c"/>
+  <text x="190" y="281" text-anchor="middle" font-family="serif" font-size="10" letter-spacing="3" fill="#626c53">SCENT NOTES</text>
+</svg>
+  <p class="cover-bottom">27 页内容 <span>可阅读，也可切换为演示模式</span></p>
+</section><section id="s-02" class="slide" data-index="1" data-chapter="认识香水" aria-labelledby="title-02">
+  <div class="section-top"><p class="eyebrow">01 香水是什么</p><span class="page-label">02 / 27</span></div>
+  <h2 id="title-02">香水是什么</h2><p class="lead">香水是一种由香料与载体等调配而成、用于赋予香气的产品</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>香料混合物</h3><p>植物提取物与合成香料等共同塑造气味。不同材料与比例，形成不同闻感。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>溶剂与载体</h3><p>喷雾香水常使用乙醇与水。油基香水、固体香膏采用其他载体，施用和释放方式也有差别。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>按配方需要加入的成分</h3><p>部分产品还含抗氧化剂等。颜色深浅不能直接用来判断香气浓淡或品质。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>了解它的基本构成之后，再看看香水是怎样逐步形成的。</p></div>
+</section><section id="s-03" class="slide" data-index="2" data-chapter="香水的来源" aria-labelledby="title-03">
+  <div class="section-top"><p class="eyebrow">02 香水怎么来的</p><span class="page-label">03 / 27</span></div>
+  <h2 id="title-03">香水的起源与发展</h2><p class="lead">从早期用香到现代香水，提取技术、载体与合成材料不断发展</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>早期的芳香油、香膏与焚香</h3><p>古代多个地区把植物和树脂用于仪式、身体护理或日常生活。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>蒸馏与酒精载体的发展</h3><p>收集植物挥发性组分的技术不断发展，酒精载体也改变了施用与释放方式。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>合成材料扩大调香选择</h3><p>19世纪后期以来，香兰素、香豆素等材料帮助调香师创造更多风格。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>今天的一瓶香水，具体会使用哪些香气材料？</p></div>
+</section><section id="s-04" class="slide" data-index="3" data-chapter="香水的来源" aria-labelledby="title-04">
+  <div class="section-top"><p class="eyebrow">02 香水怎么来的</p><span class="page-label">04 / 27</span></div>
+  <h2 id="title-04">香气材料从哪里来</h2><p class="lead">现代香水常结合植物提取物与合成材料，通过配方形成完整气味</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>植物提取物提供细节</h3><p>花、果皮、木材和树脂等都能提供香气。天然提取物通常包含许多不同的化合物。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>合成材料扩展表达</h3><p>合成香料能补充或放大某些气味，也能帮助构建自然界中难以直接提取的效果。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>调香把材料组合起来</h3><p>“玫瑰香”可以由多种材料共同形成。香调表帮助想象气味，成分信息则回答用了什么。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>获得这些材料以后，还需要哪些步骤才能做成一瓶香水？</p></div>
+</section><section id="s-05" class="slide" data-index="4" data-chapter="香水的来源" aria-labelledby="title-05">
+  <div class="section-top"><p class="eyebrow">02 香水怎么来的</p><span class="page-label">05 / 27</span></div>
+  <h2 id="title-05">从香气材料到一瓶香水</h2><p class="lead">材料经过配方设计、调合处理与质量检查，才成为可使用的成品</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="从香气材料到一瓶香水表格，可横向滚动"><table><caption class="sr-only">从香气材料到一瓶香水</caption><thead><tr><th scope="col">环节</th><th scope="col">主要做什么</th><th scope="col">得到什么</th></tr></thead><tbody><tr><th scope="row">获得材料</th><td>从植物提取，或通过合成制备</td><td>可用于调香的芳香材料</td></tr><tr><th scope="row">设计配方</th><td>确定风格，按比例试配并反复评香</td><td>经过调整的香料组合</td></tr><tr><th scope="row">调合与处理</th><td>加入合适载体，按产品工艺静置、过滤等</td><td>达到工艺要求的香水液</td></tr><tr><th scope="row">检查与灌装</th><td>检查气味、稳定性及包装相容性等</td><td>完成检查与包装的成品</td></tr></tbody></table></div>
+  <div class="next-thought"><span>接下来</span><p>了解它如何形成之后，再从气味风格与浓度类别认识不同香水。</p></div>
+</section><section id="s-06" class="slide" data-index="5" data-chapter="香水的分类" aria-labelledby="title-06">
+  <div class="section-top"><p class="eyebrow">03 香水有哪些分类</p><span class="page-label">06 / 27</span></div>
+  <h2 id="title-06">按气味风格分类</h2><p class="lead">柑橘、花香、木质与琥珀，是常见的几类香气风格</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="按气味风格分类表格，可横向滚动"><table><caption class="sr-only">按气味风格分类</caption><thead><tr><th scope="col">常见风格</th><th scope="col">主要气味联想</th><th scope="col">可能出现的差别</th></tr></thead><tbody><tr><th scope="row">柑橘</th><td>橘皮、柠檬般的明亮与清新</td><td>偏酸、偏苦或偏甜</td></tr><tr><th scope="row">花香</th><td>玫瑰、茉莉、橙花等花朵</td><td>清新花香、粉感花香或浓郁花束</td></tr><tr><th scope="row">木质</th><td>木头、铅笔屑、柔和木香</td><td>干燥木质或柔和木香</td></tr><tr><th scope="row">琥珀</th><td>温暖、香草、树脂与香脂感</td><td>甜润、温暖或树脂感</td></tr></tbody></table></div>
+  <div class="next-thought"><span>接下来</span><p>另一种常见分类方式，是看瓶身的浓度类别。</p></div>
+</section><section id="s-07" class="slide" data-index="6" data-chapter="香水的分类" aria-labelledby="title-07">
+  <div class="section-top"><p class="eyebrow">03 香水有哪些分类</p><span class="page-label">07 / 27</span></div>
+  <h2 id="title-07">按浓度类别认识香水</h2><p class="lead">这些名称主要提供浓度信息，具体比例和命名习惯可能因产品而异</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="按浓度类别认识香水表格，可横向滚动"><table><caption class="sr-only">按浓度类别认识香水</caption><thead><tr><th scope="col">类别</th><th scope="col">常见名称</th><th scope="col">阅读提示</th></tr></thead><tbody><tr><th scope="row">Parfum</th><td>香精</td><td>通常代表较高的香料比例</td></tr><tr><th scope="row">EDP</th><td>淡香精</td><td>常见浓度类别，具体范围并不统一</td></tr><tr><th scope="row">EDT</th><td>淡香水</td><td>同名EDT与EDP可能采用不同配方</td></tr><tr><th scope="row">EDC</th><td>古龙水</td><td>常见于较低比例类别，命名习惯可有差异</td></tr></tbody></table></div>
+  <div class="next-thought"><span>接下来</span><p>有了基本认识，再回到日常：为什么别人喷着好闻，自己却不喜欢？</p></div>
+</section><section id="s-08" class="slide" data-index="7" data-chapter="气味感受与变化" aria-labelledby="title-08">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">08 / 27</span></div>
+  <h2 id="title-08">为什么别人喷着好闻，我却不喜欢？</h2><p class="lead">已经了解香水的构成、来源和分类，再看一次常见的选香经历</p>
+  <div class="panels panels-2"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>第一次被吸引</h3><p>“清清爽爽，离开以后还想再闻。”<br>你记住了那个瞬间，也记住了对方。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>自己用过以后</h3><p>“刚喷还不错，后来有点甜。”<br>“我想通勤用，却觉得存在感太强。”</p></div></div><p class="takeaway">这一路要弄清：我喜欢的是什么，它为什么变化，怎样验证适不适合。</p>
+  <div class="next-thought"><span>接下来</span><p>先从自己出发：我希望香水带来什么感觉？</p></div>
+</section><section id="s-09" class="slide" data-index="8" data-chapter="气味感受与变化" aria-labelledby="title-09">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">09 / 27</span></div>
+  <h2 id="title-09">我希望香水带来什么感觉？</h2><p class="lead">先想象使用时的自己，气味偏好才有具体的参照。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>从熟悉的气味想起</h3><p>喜欢剥开橘子的清爽，还是花店里的花香？也可以从不喜欢的甜味、粉感开始。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>把感受放进场景</h3><p>通勤时想近闻才能察觉，休闲时愿意更鲜明。同一款香水在不同场景里，感受可能改变。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>先留下自己的答案</h3><p>例如：“清新、不太甜，近距离相处舒服。”这句话会成为后面试香的判断依据。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>接下来，把“清新”“甜”等感受描述得更具体。</p></div>
+</section><section id="s-10" class="slide" data-index="9" data-chapter="气味感受与变化" aria-labelledby="title-10">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">10 / 27</span></div>
+  <h2 id="title-10">闻得到，却说不出是什么味？</h2><p class="lead">鼻子感知气味，大脑结合经验识别它。描述也需要练习。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>先说“让我想到什么”</h3><p>像橘子皮、花店、削铅笔，或刚洗过的衣物。先用自己的生活经验描述。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>再补一个具体特征</h3><p>是甜还是不甜？清爽还是厚重？也可以记录粉感、干燥感和温暖感。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>把描述和喜好分开</h3><p>“我闻到甜香”是观察，“我不喜欢这份甜”是偏好。每个人的描述可能不同。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>用这些描述继续比较：同样是花香，为什么两瓶差别很大？</p></div>
+</section><section id="s-11" class="slide" data-index="10" data-chapter="气味感受与变化" aria-labelledby="title-11">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">11 / 27</span></div>
+  <h2 id="title-11">同样是花香，为什么差别这么大？</h2><p class="lead">共同的花香主题，可以搭配出不同的整体轮廓。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>加入柑橘气息</h3><p>花香旁边出现明亮的果皮感，整体可能更清爽。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>突出花香主体</h3><p>花朵联想更鲜明，甜度、绿意和粉感仍可不同。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>搭配木质余韵</h3><p>整体可能多一些干燥感或柔和木香。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>组合决定整体风格，那为什么同一瓶还会越闻越不一样？</p></div>
+</section><section id="s-12" class="slide" data-index="11" data-chapter="气味感受与变化" aria-labelledby="title-12">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">12 / 27</span></div>
+  <h2 id="title-12">为什么刚喷喜欢，过一会儿却不喜欢？</h2><p class="lead">不同材料的释放与感知重心会变化，第一印象只覆盖一部分体验。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="为什么刚喷喜欢，过一会儿却不喜欢？表格，可横向滚动"><table><caption class="sr-only">为什么刚喷喜欢，过一会儿却不喜欢？</caption><thead><tr><th scope="col">常用说法</th><th scope="col">在描述什么</th><th scope="col">怎样理解</th></tr></thead><tbody><tr><th scope="row">前调</th><td>刚喷出时最突出的初印象</td><td>柑橘等气息常用于开场</td></tr><tr><th scope="row">中调</th><td>开场减弱后更明显的主体</td><td>花香、草本等可能更突出</td></tr><tr><th scope="row">后调</th><td>较后阶段仍能察觉的余韵</td><td>木质、麝香、香草等常用于打底</td></tr><tr><th scope="row">实际变化</th><td>各阶段可以重叠，变化程度不同</td><td>材料同时存在，也有较线性的作品</td></tr></tbody></table></div>
+  <div class="next-thought"><span>接下来</span><p>把同一张试香纸多放一会儿，选择会不会改变？</p></div>
+</section><section id="s-13" class="slide" data-index="12" data-chapter="气味感受与变化" aria-labelledby="title-13">
+  <div class="section-top"><p class="eyebrow">04 从气味感受理解香水</p><span class="page-label">13 / 27</span></div>
+  <h2 id="title-13">晚一点再闻，你的选择会改变吗？</h2><p class="lead">虚构教学记录：同一天、同类纸条、相近喷量。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="晚一点再闻，你的选择会改变吗？表格，可横向滚动"><table><caption class="sr-only">晚一点再闻，你的选择会改变吗？</caption><thead><tr><th scope="col">观察时点</th><th scope="col">样品 A：柑橘花香</th><th scope="col">样品 B：木质琥珀</th></tr></thead><tbody><tr><th scope="row">初闻</th><td>柑橘皮感明显，甜度较低</td><td>温暖木香，带香草般甜感</td></tr><tr><th scope="row">约30分钟</th><td>花香更突出，柑橘感减弱</td><td>木质轮廓更清晰，甜感仍在</td></tr><tr><th scope="row">几小时后</th><td>柔和花香余韵，需要近闻</td><td>木质甜香余韵，仍可察觉</td></tr><tr><th scope="row">继续验证</th><td>我是否喜欢花香主体？</td><td>这份甜度是否适合工作时使用？</td></tr></tbody></table></div>
+  <div class="next-thought"><span>接下来</span><p>纸条上的比较完成了，为什么还要在自己身上验证？</p></div>
+</section><section id="s-14" class="slide" data-index="13" data-chapter="使用表现" aria-labelledby="title-14">
+  <div class="section-top"><p class="eyebrow">05 从使用表现判断香水</p><span class="page-label">14 / 27</span></div>
+  <h2 id="title-14">纸上好闻，上皮肤也一样吗？</h2><p class="lead">纸条与皮肤提供不同的释放条件，人和环境也参与体验。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>接触介质不同</h3><p>纸、皮肤和衣物对香料的吸附与释放不同。纸条适合初筛，上皮肤有助于了解实际佩戴感受。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>周围条件不同</h3><p>温度、气流、喷量和护肤品气味，都可能改变比较结果。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>感知者也不同</h3><p>不同的人对气味的敏感程度与联想不同。朋友的体验可以参考，自己的体验仍需验证。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>可是喷在自己身上久了，为什么自己反而闻不到？</p></div>
+</section><section id="s-15" class="slide" data-index="14" data-chapter="使用表现" aria-labelledby="title-15">
+  <div class="section-top"><p class="eyebrow">05 从使用表现判断香水</p><span class="page-label">15 / 27</span></div>
+  <h2 id="title-15">自己闻不到，别人还能闻到？</h2><p class="lead">持续接触一种气味，可能让它逐渐不再引起注意。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>鼻子会逐渐适应</h3><p>香气一直在身边时，嗅觉适应或习惯化可能使自己的感受变弱。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>别人接触的条件不同</h3><p>刚靠近的人可能更容易注意到它。<br>自己闻不到时，别人可能仍能察觉。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>补喷前先判断</h3><p>先暂停闻香、休息，再结合近闻情况与场景判断。不要只凭自己的瞬间感受连续加量。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>判断香水表现时，“闻多久”和“有多浓”该怎样分开？</p></div>
+</section><section id="s-16" class="slide" data-index="15" data-chapter="使用表现" aria-labelledby="title-16">
+  <div class="section-top"><p class="eyebrow">05 从使用表现判断香水</p><span class="page-label">16 / 27</span></div>
+  <h2 id="title-16">留香很久，就会一直很浓吗？</h2><p class="lead">先分清自己想要的是持续时间，还是向外传播的存在感。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>留香：还能闻多久</h3><p>隔一段时间，靠近施用处仍能闻到，说明它还有余韵。介质和环境会影响结果。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>扩散：离多远能闻到</h3><p>有些香水开场鲜明，后来贴肤。贴肤也可能持续较久。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>香迹：经过后留下什么</h3><p>人移动后留下的气味痕迹，还受用量和气流影响。强弱应结合场景判断。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>如果我想更持久，直接选EDP是不是就可以了？</p></div>
+</section><section id="s-17" class="slide" data-index="16" data-chapter="使用表现" aria-labelledby="title-17">
+  <div class="section-top"><p class="eyebrow">05 从使用表现判断香水</p><span class="page-label">17 / 27</span></div>
+  <h2 id="title-17">浓度越高，就一定更持久吗？</h2><p class="lead">浓度提供一条线索，实际表现还取决于具体配方和使用条件</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>比例信息不等于完整配方</h3><p>同名EDP与EDT可能使用不同配方。材料的选择与搭配，也会改变气味和实际表现。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>比较时把条件尽量统一</h3><p>在相近喷量、介质和环境下观察，再比较初闻与后续变化。浓度标签不能直接换算留香小时数。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>回到自己的使用需求</h3><p>通勤时可能需要较克制的存在感。结合气味偏好、场景与预算，决定哪款值得继续试用。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>理解这些差异后，第一次选香应该先试哪一款？</p></div>
+</section><section id="s-18" class="slide" data-index="17" data-chapter="选择与使用" aria-labelledby="title-18">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">18 / 27</span></div>
+  <h2 id="title-18">第一次选香，应该先试哪一款？</h2><p class="lead">把最初的期待，变成能用于筛选的条件。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>先明确场景和预算</h3><p>例如通勤、近距离工作。想要多强的存在感？可以接受的花费是多少？</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>用具体偏好缩小范围</h3><p>用“清新、不太甜”等描述缩小范围，再排除不喜欢的粉感或浓甜感。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>从少量样品开始验证</h3><p>选择几款有区别的候选，先试用或买小样，再比较自己的实际体验。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>候选找到了，怎样试才能少被第一印象误导？</p></div>
+</section><section id="s-19" class="slide" data-index="18" data-chapter="选择与使用" aria-labelledby="title-19">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">19 / 27</span></div>
+  <h2 id="title-19">怎样试，才更接近日常使用的感受？</h2><p class="lead">每次多观察一个环节，结论就更接近实际佩戴体验。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>先用纸条筛选</h3><p>标注名称和时间，保持相近喷量。待明显酒精气味散去后轻闻，写下具体喜欢和不喜欢的特征。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>再少量上皮肤</h3><p>适合上皮肤且无相关禁忌时，按说明少量试用。晚一点复闻，观察主体与甜度等变化。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>带回日常场景比较</h3><p>隔几小时再闻余韵，同时记录场景和舒适度。一次少试几款，疲劳或不适时暂停。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>回到样品A和B：现在你会怎样决定？</p></div>
+</section><section id="s-20" class="slide" data-index="19" data-chapter="选择与使用" aria-labelledby="title-20">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">20 / 27</span></div>
+  <h2 id="title-20">现在，你会留下样品A还是B？</h2><p class="lead">设定：想通勤使用，喜欢清新、不太甜，希望近距离相处舒服。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>A：初闻更合期待</h3><p>后来花香明显，几小时后需要近闻。你还需要确认：自己是否喜欢这个花香主体？</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>B：余韵仍很清楚</h3><p>木质甜香持续可察觉。你能接受工作时这份甜度和存在感吗？</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>你的决定依据是什么？</h3><p>可以先保留A，也可以两款都暂缓。请说明依据，再写下下一次要验证的问题。</p></div></div><div class="case-choice"><p id="choice-label">你的下一步选择</p><div class="choice-options" role="group" aria-labelledby="choice-label"><button type="button" data-choice="A" aria-pressed="false">继续试样品 A</button><button type="button" data-choice="B" aria-pressed="false">继续试样品 B</button><button type="button" data-choice="wait" aria-pressed="false">两款都暂缓</button></div><p id="choice-feedback" class="choice-feedback" aria-live="polite">结合通勤场景与完整的气味变化，写下你还需要验证什么。</p></div>
+  <div class="next-thought"><span>接下来</span><p>选出愿意继续使用的香水后，怎样把它放进日常？</p></div>
+</section><section id="s-21" class="slide" data-index="20" data-chapter="选择与使用" aria-labelledby="title-21">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">21 / 27</span></div>
+  <h2 id="title-21">选好了，怎样喷才适合日常场景？</h2><p class="lead">参考产品说明，也考虑与他人共享空间时的舒适度。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>从克制的用量开始</h3><p>喷头出液量与配方不同，没有适合所有产品的固定喷数。办公室与公共交通中尤其要克制。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>选择允许的施用部位</h3><p>避开眼睛、黏膜和破损皮肤，喷后自然干燥。喷衣物前要考虑材质与色渍风险。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>先判断，再决定补喷</h3><p>自己闻不到时先暂停。密闭空间或身边有人对香气敏感时，应减少施用并尊重环境要求。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>用量合适以后，还要注意哪些个人耐受问题？</p></div>
+</section><section id="s-22" class="slide" data-index="21" data-chapter="选择与使用" aria-labelledby="title-22">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">22 / 27</span></div>
+  <h2 id="title-22">天然香水，皮肤就一定更能接受吗？</h2><p class="lead">天然与合成材料都可能引起反应，个人耐受需要单独考虑。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>出现不适，先停用</h3><p>出现刺痛、灼热、红疹或瘙痒时先停用，按需要清洗并寻求医疗帮助。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>一次没反应，不能保证以后</h3><p>香料接触过敏可能延迟出现。家庭少量试用不能代替过敏诊断。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>已知过敏，按专业建议避开</h3><p>结合医生评估和成分信息选择。不要把精油或香料原液直接当作成品香水上皮肤。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>使用时合适，放了一段时间后为什么气味还可能改变？</p></div>
+</section><section id="s-23" class="slide" data-index="22" data-chapter="选择与使用" aria-labelledby="title-23">
+  <div class="section-top"><p class="eyebrow">06 从试香走向日常使用</p><span class="page-label">23 / 27</span></div>
+  <h2 id="title-23">放久以后，香味为什么变了？</h2><p class="lead">光照、升温和不必要的空气暴露，都值得在保存时留意。</p>
+  <div class="panels panels-3"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>放在阴凉、避光的位置</h3><p>选择温度较稳定的地方，原包装有助于减少光照。浴室和车内通常不适合长期存放。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>用后盖紧，少折腾</h3><p>避免长期敞口或不洁分装。<br>成品不需要“开盖醒香”，也不应自行加酒精调整。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">03</span><h3>结合多种迹象判断</h3><p>明显异味、浑浊或异常沉淀时先停用。颜色变化要结合气味、标签期限与储存经历判断。</p></div></div>
+  <div class="next-thought"><span>接下来</span><p>回到最初的问题：现在你会怎样解释那次“不喜欢”？</p></div>
+</section><section id="s-24" class="slide" data-index="23" data-chapter="选择与使用" aria-labelledby="title-24">
+  <div class="section-top"><p class="eyebrow">回到最初的问题</p><span class="page-label">24 / 27</span></div>
+  <h2 id="title-24">为什么别人适合，我却不喜欢？</h2><p class="lead">现在可以沿着这几个线索，逐步找出原因。</p>
+  <div class="panels panels-2"><div class="panel"><span class="panel-number" aria-hidden="true">01</span><h3>我喜欢的是哪一段？</h3><p>你可能喜欢开场，却不喜欢后来的余韵。<br>完整复闻以后，偏好才更清楚。</p></div><div class="panel"><span class="panel-number" aria-hidden="true">02</span><h3>我的使用条件是什么？</h3><p>纸条、皮肤、环境与感知各有差别。把香水放进自己的日常，才能判断是否合适。</p></div></div><p class="takeaway">带走一个方法：描述具体感受，观察时间变化，在自己的场景里验证。</p>
+  <div class="next-thought"><span>进一步阅读</span><p>想继续了解材料和更多风格，可阅读后面的补充页。</p></div>
+</section><section id="s-25" class="slide" data-index="24" data-chapter="延伸阅读" aria-labelledby="title-25">
+  <div class="section-top"><p class="eyebrow">延伸阅读 01 天然材料</p><span class="page-label">25 / 27</span></div>
+  <h2 id="title-25">植物的哪些部位能提供香气？</h2><p class="lead">同一植物的不同部位，也可能有不同气味。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="植物的哪些部位能提供香气？表格，可横向滚动"><table><caption class="sr-only">植物的哪些部位能提供香气？</caption><thead><tr><th scope="col">部位</th><th scope="col">常见材料</th><th scope="col">典型气味联想</th></tr></thead><tbody><tr><th scope="row">花</th><td>玫瑰、茉莉、橙花</td><td>花香，可带绿意、果香或蜜甜</td></tr><tr><th scope="row">果皮</th><td>佛手柑、柠檬、甜橙</td><td>明亮、清新</td></tr><tr><th scope="row">叶与草本</th><td>广藿香、薄荷、薰衣草</td><td>草本、清凉或泥土感</td></tr><tr><th scope="row">木与根</th><td>雪松、檀香、香根草</td><td>干燥木质、奶感或烟熏感</td></tr><tr><th scope="row">树脂与香脂</th><td>乳香、安息香</td><td>温暖、树脂与甜润感</td></tr></tbody></table></div>
+  <div class="next-thought"><span>进一步阅读</span><p>进一步放大到材料中的分子，会看到什么？</p></div>
+</section><section id="s-26" class="slide" data-index="25" data-chapter="延伸阅读" aria-labelledby="title-26">
+  <div class="section-top"><p class="eyebrow">延伸阅读 02 香气分子</p><span class="page-label">26 / 27</span></div>
+  <h2 id="title-26">哪些分子会让人联想到熟悉的味道？</h2><p class="lead">典型闻感帮助理解材料，不能据此反推一瓶香水的完整配方。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="哪些分子会让人联想到熟悉的味道？表格，可横向滚动"><table><caption class="sr-only">哪些分子会让人联想到熟悉的味道？</caption><thead><tr><th scope="col">材料</th><th scope="col">典型气味联想</th><th scope="col">需要区分</th></tr></thead><tbody><tr><th scope="row">香兰素 Vanillin</th><td>香草般的甜香</td><td>天然香草的完整气味还包含其他分子</td></tr><tr><th scope="row">柠檬烯 Limonene</th><td>柑橘、柠檬样气息</td><td>柑橘完整香气不只由它决定</td></tr><tr><th scope="row">芳樟醇 Linalool</th><td>多面的花香</td><td>名称中的“樟”不等于樟脑味</td></tr><tr><th scope="row">丁香酚 Eugenol</th><td>温暖的丁香香料气息</td><td>此处指 clove，不等于丁香花</td></tr><tr><th scope="row">苯甲醛 Benzaldehyde</th><td>苦杏仁样气味</td><td>不代表使用了杏仁提取物</td></tr><tr><th scope="row">香豆素 Coumarin</th><td>干草般甜香，带香草联想</td><td>与香兰素是不同物质</td></tr></tbody></table></div>
+  <div class="next-thought"><span>进一步阅读</span><p>除了前面介绍的基础家族，还有哪些常见风格词汇？</p></div>
+</section><section id="s-27" class="slide" data-index="26" data-chapter="延伸阅读" aria-labelledby="title-27">
+  <div class="section-top"><p class="eyebrow">延伸阅读 03 更多风格词汇</p><span class="page-label">27 / 27</span></div>
+  <h2 id="title-27">馥奇、西普这些名称，应该怎样理解？</h2><p class="lead">有些名称来自历史作品或抽象联想，不能按字面猜原料。</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="馥奇、西普这些名称，应该怎样理解？表格，可横向滚动"><table><caption class="sr-only">馥奇、西普这些名称，应该怎样理解？</caption><thead><tr><th scope="col">名称</th><th scope="col">常见结构或联想</th><th scope="col">容易误解的地方</th></tr></thead><tbody><tr><th scope="row">馥奇 Fougère</th><td>薰衣草、香豆素与苔藓的传统轮廓</td><td>法语意为“蕨类”，并非提取蕨类</td></tr><tr><th scope="row">西普 Chypre</th><td>柑橘开场与苔藓、树脂等轮廓</td><td>现代作品可重新解释这种结构</td></tr><tr><th scope="row">美食调</th><td>香草、焦糖、巧克力等可食联想</td><td>有食物气味，产品也不可食用</td></tr><tr><th scope="row">绿意 / 水生</th><td>青草、绿叶、水或海洋感</td><td>可以通过香料组合塑造</td></tr><tr><th scope="row">皮革</th><td>烟熏、干燥、皮革或绒面联想</td><td>通常描述调配效果</td></tr></tbody></table></div>
+  <div class="next-thought"><span>进一步阅读</span><p>分类帮助交流，最终仍需描述具体感受并亲自验证。</p></div>
+</section></main>
+  <footer class="bottom-nav" aria-label="页码导航"><button id="previous" class="action" type="button" aria-label="上一页">上一页</button><output id="page-counter" aria-live="off">01 / 27</output><button id="next" class="action" type="button" aria-label="下一页">下一页</button><span class="key-hint">演示时可用左右方向键翻页</span></footer>
+  <noscript><style>.sidebar{display:block}.bottom-nav,.search-box,#mode-button,#menu-button,#print-button{display:none}.slide{display:block!important}</style><p style="padding:20px">正文可直接阅读。启用 JavaScript 后可使用搜索、演示模式和互动选择。</p></noscript>
+  <script>
+(() => {
+  'use strict';
+  const slides = [...document.querySelectorAll('.slide')];
+  const links = [...document.querySelectorAll('.toc-link')];
+  const body = document.body;
+  const modeButton = document.querySelector('#mode-button');
+  const menuButton = document.querySelector('#menu-button');
+  const search = document.querySelector('#search');
+  const status = document.querySelector('#search-status');
+  const currentOutput = document.querySelector('#page-counter');
+  const progress = document.querySelector('#progress');
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const main = document.querySelector('main');
+  let active = 0;
+  let presenting = false;
+  let visible = slides.map((_, i) => i);
+  const feedback = {
+    A: '继续验证 A 的花香主体：上皮肤以后是否仍然喜欢？近距离工作时是否舒服？',
+    B: '继续验证 B 的甜度和存在感：在工作场景里是否仍然喜欢、是否影响周围的人？',
+    wait: '暂缓也是合理选择。保留具体偏好，再寻找更符合场景的候选样品。'
+  };
+
+  function closeMenu() {
+    body.classList.remove('menu-open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+
+  function update() {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === active);
+      slide.hidden = !visible.includes(i) || (presenting && i !== active);
+    });
+    links.forEach((link, i) => {
+      link.setAttribute('aria-current', i === active ? 'true' : 'false');
+      link.hidden = !visible.includes(i);
+    });
+    currentOutput.textContent = `${String(active + 1).padStart(2, '0')} / ${slides.length}`;
+    progress.style.width = `${((active + 1) / slides.length) * 100}%`;
+    previous.disabled = visible.indexOf(active) <= 0;
+    next.disabled = visible.indexOf(active) >= visible.length - 1;
+  }
+
+  function go(index, replace = false) {
+    if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+    if (!visible.includes(index)) clearSearch();
+    active = index;
+    update();
+    const url = `#${slides[active].id}`;
+    if (replace) history.replaceState(null, '', url);
+    else history.pushState(null, '', url);
+    if (presenting) main.scrollTop = 0;
+    else slides[active].scrollIntoView({block:'start'});
+    closeMenu();
+  }
+
+  function move(amount) {
+    const target = visible[visible.indexOf(active) + amount];
+    if (target !== undefined) go(target);
+  }
+
+  function clearSearch() {
+    search.value = '';
+    visible = slides.map((_, i) => i);
+    status.hidden = true;
+  }
+
+  function setMode(value) {
+    const remembered = active;
+    presenting = value;
+    clearSearch();
+    body.classList.toggle('presenting', value);
+    modeButton.textContent = value ? '返回阅读' : '演示模式';
+    modeButton.setAttribute('aria-pressed', String(value));
+    go(remembered, true);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-index]');
+    if (link) {
+      event.preventDefault();
+      go(Number(link.dataset.index));
+    }
+    const choice = event.target.closest('button[data-choice]');
+    if (choice) {
+      document.querySelectorAll('button[data-choice]').forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+      document.querySelector('#choice-feedback').textContent = feedback[choice.dataset.choice];
+    }
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  modeButton.addEventListener('click', () => setMode(!presenting));
+  menuButton.addEventListener('click', () => {
+    const open = body.classList.toggle('menu-open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelector('#backdrop').addEventListener('click', closeMenu);
+  document.querySelector('#print-button').addEventListener('click', () => window.print());
+  search.addEventListener('input', () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    visible = slides.map((slide, i) => slide.textContent.toLocaleLowerCase().includes(query) ? i : -1).filter(i => i >= 0);
+    status.hidden = !query;
+    status.textContent = visible.length ? `找到 ${visible.length} 页相关内容` : '没有匹配的内容，试试其他关键词。';
+    if (visible.length && !visible.includes(active)) active = visible[0];
+    update();
+  });
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      if (!presenting && window.innerWidth > 800) {
+        event.preventDefault();
+        search.focus();
+      }
+      return;
+    }
+    if (event.key === 'Escape') {
+      if (presenting) setMode(false);
+      closeMenu();
+      return;
+    }
+    if (!presenting || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === ' ' && event.target.closest('button,a')) return;
+    if (['ArrowRight','PageDown',' '].includes(event.key)) {event.preventDefault();move(1);}
+    else if (['ArrowLeft','PageUp'].includes(event.key)) {event.preventDefault();move(-1);}
+    else if (event.key === 'Home') {event.preventDefault();go(0);}
+    else if (event.key === 'End') {event.preventDefault();go(slides.length - 1);}
+  });
+  window.addEventListener('hashchange', () => {
+    const index = slides.findIndex(slide => `#${slide.id}` === location.hash);
+    if (index >= 0) go(index, true);
+  });
+  const observer = new IntersectionObserver(entries => {
+    if (presenting || search.value) return;
+    const entry = entries.filter(item => item.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+    if (entry) {
+      active = Number(entry.target.dataset.index);
+      update();
+    }
+  }, {rootMargin:'-70px 0px -45% 0px',threshold:[0,.1,.4,.7]});
+  slides.forEach(slide => observer.observe(slide));
+  const initial = slides.findIndex(slide => `#${slide.id}` === location.hash);
+  active = initial >= 0 ? initial : 0;
+  update();
+  if (initial >= 0) requestAnimationFrame(() => go(initial, true));
+})();
+</script>
+</body>
+</html>
